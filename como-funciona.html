@@ -30,120 +30,98 @@
 <div class="cab"><div class="wrap">
   <h1>Como funciona</h1>
   <p>Passo a passo do Diz!, da instalação ao fechamento da pesquisa. Leva poucos minutos para aprender.</p>
-  <div class="indice">
-    <a href="#instalar">1. Instalar</a><a href="#preparar">2. Preparar o aparelho</a><a href="#montar">3. Montar o questionário</a><a href="#levar">4. Levar para os aparelhos</a>
-    <a href="#aplicar">5. Aplicar</a><a href="#exportar">6. Exportar</a><a href="#juntar">7. Juntar os arquivos</a><a href="#encerrar">8. Encerrar</a><a href="#dicas">Dicas de campo</a>
-  </div>
+  <div class="indice"><a href="#instalar"><b>1</b>Instalar</a><a href="#preparar"><b>2</b>Preparar o aparelho</a><a href="#montar"><b>3</b>Montar o questionário</a><a href="#levar"><b>4</b>Levar para os aparelhos</a><a href="#aplicar"><b>5</b>Aplicar as entrevistas</a><a href="#exportar"><b>6</b>Exportar o Excel</a><a href="#juntar"><b>7</b>Juntar os arquivos</a><a href="#encerrar"><b>8</b>Encerrar a pesquisa</a><a href="#dicas"><b>!</b>Dicas de campo</a></div>
 </div></div>
 
 <section class="etapa" id="instalar"><div class="wrap">
   <div class="num">Etapa 1</div><h2>Abra e instale o Diz! no celular</h2>
   <div class="bloco"><div>
-    <ol>
-      <li>Com internet, abra <b>dizappbr.github.io/app</b> no <b>Chrome</b> do celular e espere a tela carregar.</li>
-      <li>Toque no menu de três pontinhos <kbd>⋮</kbd> e escolha <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.</li>
-      <li>O ícone do Diz! aparece junto dos outros aplicativos. A partir daí, abra sempre por ele.</li>
-      <li>Na primeira vez, leia o aviso e toque em <b>Li e concordo</b>.</li>
-    </ol>
+    <ol class="cards"><li>Com internet, abra <b>dizappbr.github.io/app</b> no <b>Chrome</b> do celular e espere a tela carregar.</li><li>Toque no menu de três pontinhos <kbd>⋮</kbd> e escolha <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.</li><li>O ícone do Diz! aparece junto dos outros aplicativos. A partir daí, <b>abra sempre por ele</b>.</li><li>Na primeira vez, leia o aviso e toque em <b>Li e concordo</b>.</li></ol>
     <div class="dica"><b>Teste antes de ir a campo:</b> ative o modo avião, feche o Diz!, abra de novo pelo ícone e faça uma entrevista de teste até exportar o Excel.</div>
   </div><div class="fone "><img src="assets/img/app-termos.webp" alt="Aviso de primeiro uso do Diz! com o botão Li e concordo" loading="lazy" width="390" height="844"></div></div>
 </div></section>
 
 <section class="etapa" id="preparar"><div class="wrap">
   <div class="num">Etapa 2</div><h2>Prepare o aparelho</h2>
+  <p class="lead">Na tela inicial, toque em <b>Configurações</b> e preencha os três campos.</p>
   <div class="bloco inv"><div class="fone "><img src="assets/img/app-configuracoes.webp" alt="Tela de configurações do Diz!" loading="lazy" width="390" height="844"></div><div>
-    <p>Na tela inicial, toque em <b>Configurações</b> e preencha:</p>
-    <ul>
-      <li><b>Entrevistador:</b> o nome de quem vai aplicar. Ele aparece em todas as linhas do Excel.</li>
-      <li><b>Identificação do aparelho:</b> por exemplo, "Aparelho 03". Ajuda a saber de onde veio cada planilha.</li>
-      <li><b>Cópia de segurança:</b> a cada quantas entrevistas o Diz! gera um Excel automaticamente na pasta Downloads. O padrão é 10.</li>
-    </ul>
+    <div class="itens "><div><b>Entrevistador</b><span>O nome de quem vai aplicar. Ele aparece em todas as linhas do Excel.</span></div><div><b>Identificação do aparelho</b><span>Por exemplo, "Aparelho 03". Ajuda a saber de onde veio cada planilha.</span></div><div><b>Cópia de segurança</b><span>A cada quantas entrevistas o Diz! gera um Excel automaticamente na pasta Downloads. O padrão é 10; use 0 para desligar.</span></div></div>
     <div class="dica">A cópia de segurança sempre traz <b>todas</b> as entrevistas até aquele momento. Se algo der errado com o aparelho, você perde no máximo as últimas.</div>
   </div></div>
 </div></section>
 
 <section class="etapa" id="montar"><div class="wrap">
   <div class="num">Etapa 3</div><h2>Monte o questionário</h2>
-  <p class="sub" style="margin-bottom:10px">Há quatro jeitos. Todos terminam no seu <b>banco de questionários</b>, dentro do app.</p>
-  <h3 style="margin-top:28px"><span class="sq"></span>No editor do app</h3>
+  <p class="lead">Há quatro jeitos. Todos terminam no seu <b>banco de questionários</b>, dentro do app.</p>
+  <div class="indice" style="grid-template-columns:repeat(4,1fr);margin-top:22px">
+    <a href="#editor" style="background:var(--preto)"><b>A</b>No editor do app</a><a href="#modelo" style="background:var(--preto)"><b>B</b>Modelo pronto</a>
+    <a href="#arquivo" style="background:var(--preto)"><b>C</b>Word ou Excel</a><a href="#ia" style="background:var(--preto)"><b>D</b>Com uma IA</a>
+  </div>
+
+  <h3 class="subtitulo" id="editor"><i><svg viewBox="0 0 46 305" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0H46V231H0Z" fill="#FFFFFF"/><path d="M0 259H46V305H0Z" fill="#FF6A13"/></svg></i>A. No editor do app</h3>
   <div class="bloco"><div>
-    <p>Toque em <b>Criar questionário</b>, dê um título e monte pergunta por pergunta. Cada pergunta pode ser:</p>
-    <ul>
-      <li><b>Escolha única:</b> o entrevistado escolhe uma alternativa.</li>
-      <li><b>Múltipla:</b> escolhe várias, até o limite que você definir (ex.: "até 3"). No Excel, cada resposta marcada ocupa uma coluna.</li>
-      <li><b>Aberta:</b> o entrevistador digita. Os <b>botões rápidos</b> (como "Não respondeu" ou "Não opinou") registram a resposta com um toque.</li>
-    </ul>
-    <p>Os atalhos <b>+ Não opinou</b>, <b>+ Não sabe</b> e <b>+ Não respondeu</b> incluem essas alternativas. O <b>+ Outro</b> inclui "Outro" e cria sozinho, logo abaixo, a pergunta "Qual outro?".</p>
-    <p>Use <b>+ Inserir bloco pronto</b> para acrescentar, por exemplo, o perfil do entrevistado (sexo, idade, escolaridade, renda, religião e bairro).</p>
-    <div class="dica">No Diz!, <b>toda pergunta é obrigatória</b>: o entrevistador não avança sem responder. Por isso, inclua "Não sabe" ou "Não opinou" sempre que fizer sentido.</div>
+    <p style="margin-top:0">Toque em <b>Criar questionário</b>, dê um título e monte pergunta por pergunta. Cada pergunta pode ser de três tipos:</p>
+    <div class="itens "><div><b>Escolha única</b><span>O entrevistado escolhe uma alternativa. O toque já marca e avança.</span></div><div><b>Múltipla</b><span>Escolhe várias, até o limite que você definir (ex.: "até 3"). No Excel, cada resposta ocupa uma coluna.</span></div><div><b>Aberta</b><span>O entrevistador digita. Os botões rápidos, como "Não respondeu" ou "Não opinou", registram com um toque.</span></div></div>
+    <div class="dica">Atalhos: <b>+ Não opinou</b>, <b>+ Não sabe</b> e <b>+ Não respondeu</b> incluem essas alternativas. <b>+ Outro</b> inclui "Outro" e cria sozinho, logo abaixo, a pergunta "Qual outro?". Use <b>+ Inserir bloco pronto</b> para o perfil do entrevistado.</div>
+    <div class="alerta">No Diz!, <b>toda pergunta é obrigatória</b>. Inclua "Não sabe" ou "Não opinou" sempre que fizer sentido.</div>
   </div><div class="fone "><img src="assets/img/app-editor-multipla.webp" alt="Editor do Diz! com uma pergunta de múltipla escolha" loading="lazy" width="390" height="844"></div></div>
 
-  <h3 style="margin-top:44px"><span class="sq"></span>A partir de um modelo pronto</h3>
+  <h3 class="subtitulo" id="modelo"><i><svg viewBox="0 0 46 305" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0H46V231H0Z" fill="#FFFFFF"/><path d="M0 259H46V305H0Z" fill="#FF6A13"/></svg></i>B. A partir de um modelo pronto</h3>
   <div class="bloco inv"><div class="fone "><img src="assets/img/app-modelos.webp" alt="Lista de modelos prontos do Diz!" loading="lazy" width="390" height="844"></div><div>
-    <p>Em <b>Usar um modelo pronto</b> há modelos de avaliação da gestão municipal, intenção de voto, demandas do bairro, satisfação com atendimento e avaliação de aulas.</p>
-    <p>Toque em <b>Usar e editar</b>, complete o que estiver marcado com <b>___</b> (o nome do prefeito, dos candidatos, do bairro) e salve. O Diz! não deixa salvar enquanto houver "___" sem preencher.</p>
+    <p style="margin-top:0">Toque em <b>Usar um modelo pronto</b>, escolha um, toque em <b>Usar e editar</b>, complete o que estiver marcado com <b>___</b> e salve.</p>
+    <div class="itens g2"><div><b>Avaliação da gestão municipal</b><span>Aprovação, nota de 0 a 10, serviços no bairro e principal problema.</span></div><div><b>Intenção de voto</b><span>Espontânea, estimulada com "Outro", rejeição e certeza do voto.</span></div><div><b>Demandas do bairro</b><span>Prioridades da comunidade, serviços urbanos e sugestões.</span></div><div><b>Satisfação com atendimento</b><span>Atendimento, resolução, espera e recomendação de 0 a 10.</span></div><div><b>Avaliação de aulas</b><span>Para alunos avaliarem as aulas, com escala de concordância.</span></div></div>
+    <div class="dica">O Diz! não deixa salvar enquanto houver "___" sem preencher, como o nome do prefeito, dos candidatos ou do bairro.</div>
   </div></div>
 
-  <h3 style="margin-top:44px"><span class="sq"></span>Importando um arquivo do Word ou do Excel</h3>
+  <h3 class="subtitulo" id="arquivo"><i><svg viewBox="0 0 46 305" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0H46V231H0Z" fill="#FFFFFF"/><path d="M0 259H46V305H0Z" fill="#FF6A13"/></svg></i>C. Importando um arquivo do Word ou do Excel</h3>
   <div class="bloco"><div>
-    <p>Toque em <b>Importar arquivo</b> e escolha o arquivo. Antes de salvar, o Diz! mostra uma <b>conferência</b> com todas as perguntas, o tipo de cada uma e os pontos para conferir, como enunciados repetidos.</p>
-    <ul>
-      <li><b>Modelo em Excel:</b> uma pergunta por linha, o tipo numa coluna e as alternativas nas colunas ao lado.</li>
-      <li><b>Modelo em Word:</b> pergunta com número e ponto (<b>1. Texto</b>) e alternativas abaixo, uma por linha (<b>A. Texto</b>).</li>
-      <li><b>O seu questionário impresso em Excel:</b> número da pergunta na coluna A, enunciado na B e alternativas ao lado ou nas linhas de baixo. O Diz! reconhece e organiza sozinho.</li>
-    </ul>
-    <div class="downloads">
-  <a class="dl" href="app/modelos/Diz-modelo-questionario.xlsx" download><i>XLS</i><span>Modelo em Excel<small>uma pergunta por linha</small></span></a>
-  <a class="dl" href="app/modelos/Diz-modelo-questionario.docx" download><i>DOC</i><span>Modelo em Word<small>com caixa de instruções</small></span></a>
-  <a class="dl" href="app/modelos/Diz-texto-para-IA.txt" download><i>IA</i><span>Texto para a IA<small>ChatGPT, Gemini, Claude…</small></span></a>
-</div>
+    <p style="margin-top:0">Toque em <b>Importar arquivo</b> e escolha o arquivo. Antes de salvar, o Diz! mostra uma <b>conferência</b> com todas as perguntas, o tipo de cada uma e os pontos para conferir, como enunciados repetidos.</p>
+    <div class="itens "><div><b>Modelo em Excel</b><span>Uma pergunta por linha, o tipo numa coluna e as alternativas nas colunas ao lado.</span></div><div><b>Modelo em Word</b><span>Pergunta com número e ponto (1. Texto) e alternativas abaixo, uma por linha (A. Texto).</span></div><div><b>Seu questionário impresso em Excel</b><span>Número da pergunta na coluna A, enunciado na B e alternativas ao lado ou nas linhas de baixo. O Diz! reconhece e organiza sozinho.</span></div></div>
   </div><div class="fone "><img src="assets/img/app-conferir.webp" alt="Conferência do questionário importado no Diz!" loading="lazy" width="390" height="844"></div></div>
+  <div style="margin-top:32px"><div class="downloads">
+  <a class="dl" href="app/modelos/Diz-modelo-questionario.xlsx" download><i>XLS</i><span>Modelo em Excel<small>Uma pergunta por linha, alternativas ao lado</small></span><b class="baixar">Baixar ↓</b></a>
+  <a class="dl" href="app/modelos/Diz-modelo-questionario.docx" download><i>DOC</i><span>Modelo em Word<small>Com caixa de instruções e exemplo</small></span><b class="baixar">Baixar ↓</b></a>
+  <a class="dl" href="app/modelos/Diz-texto-para-IA.txt" download><i>IA</i><span>Texto para a IA<small>Para ChatGPT, Gemini ou Claude</small></span><b class="baixar">Baixar ↓</b></a>
+</div></div>
 
-  <h3 style="margin-top:44px"><span class="sq"></span>Com a ajuda de uma IA</h3>
+  <h3 class="subtitulo" id="ia"><i><svg viewBox="0 0 46 305" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0H46V231H0Z" fill="#FFFFFF"/><path d="M0 259H46V305H0Z" fill="#FF6A13"/></svg></i>D. Com a ajuda de uma IA</h3>
   <div class="bloco inv"><div class="fone "><img src="assets/img/app-assistente.webp" alt="Assistente de questionário do Diz!" loading="lazy" width="390" height="844"></div><div>
-    <ol>
-      <li>No Diz!, abra o <b>Assistente de questionário</b> e toque em <b>Copiar texto para a IA</b>.</li>
-      <li>Cole no ChatGPT, no Gemini ou no Claude. A IA vai fazer algumas perguntas sobre a sua pesquisa.</li>
-      <li>Copie o questionário que ela devolver, volte ao Diz! e toque em <b>Colar questionário pronto</b>.</li>
-    </ol>
-    <div class="dica">A IA ajuda, mas não decide por você: <b>revise</b> cada pergunta antes de aplicar.</div>
+    <ol class="cards"><li>No Diz!, abra o <b>Assistente de questionário</b> e toque em <b>Copiar texto para a IA</b>.</li><li>Cole no <b>ChatGPT</b>, no <b>Gemini</b> ou no <b>Claude</b>. A IA vai perguntar o tema, o público, o local e o tamanho da pesquisa.</li><li>Peça os ajustes que quiser: trocar uma pergunta, incluir alternativas, encurtar.</li><li>Copie o questionário que ela devolver, volte ao Diz! e toque em <b>Colar questionário pronto</b>.</li></ol>
+    <div class="dica">A IA ajuda, mas não decide por você: <b>revise</b> cada pergunta antes de aplicar. Só esta opção precisa de internet.</div>
   </div></div>
 </div></section>
 
 <section class="etapa" id="levar"><div class="wrap">
   <div class="num">Etapa 4</div><h2>Leve o mesmo questionário para todos os aparelhos</h2>
+  <p class="lead">Para juntar as planilhas no fim, <b>todos os aparelhos precisam usar exatamente o mesmo questionário</b>.</p>
   <div class="bloco"><div>
-    <p>Para juntar as planilhas no fim, <b>todos os aparelhos precisam usar exatamente o mesmo questionário</b>. Há dois caminhos:</p>
-    <ol>
-      <li><b>Enviar pelo app:</b> no <b>Banco de questionários</b>, toque no questionário, depois em <b>Enviar para outro aparelho</b>, e mande por WhatsApp, Bluetooth ou e-mail. No outro aparelho, use <b>Importar arquivo</b>.</li>
-      <li><b>Importar o mesmo arquivo</b> do Word ou do Excel em todos os aparelhos.</li>
-    </ol>
-    <p>No banco, o questionário marcado como <b>EM USO</b> é o que será aplicado. Você pode guardar vários questionários e trocar quando quiser.</p>
+    <div class="itens "><div><b>Caminho 1: enviar pelo app</b><span>No Banco de questionários, toque no questionário e em Enviar para outro aparelho. Mande por WhatsApp, Bluetooth ou e-mail. No outro aparelho, use Importar arquivo.</span></div><div><b>Caminho 2: importar o mesmo arquivo</b><span>Importe o mesmo arquivo do Word ou do Excel em todos os aparelhos.</span></div><div><b>Questionário EM USO</b><span>No banco, o questionário marcado como EM USO é o que será aplicado. Você pode guardar vários e trocar quando quiser.</span></div></div>
     <div class="alerta">Depois da primeira entrevista, o questionário não pode mais ser editado: o Diz! oferece <b>editar uma cópia</b>, para não misturar colunas no Excel.</div>
   </div><div class="fone "><img src="assets/img/app-acoes.webp" alt="Opções de um questionário no banco do Diz!" loading="lazy" width="390" height="844"></div></div>
 </div></section>
 
 <section class="etapa" id="aplicar"><div class="wrap">
   <div class="num">Etapa 5</div><h2>Aplique as entrevistas</h2>
-  <p>Na tela inicial, toque em <b>Nova entrevista</b>. O Diz! mostra uma pergunta por tela, com a barra de progresso e o indicador de GPS no alto.</p>
+  <p class="lead">Na tela inicial, toque em <b>Nova entrevista</b>. O Diz! mostra uma pergunta por tela, com a barra de progresso e o indicador de GPS no alto.</p>
   <div class="fones">
     <figure><div class="fone "><img src="assets/img/app-pergunta-unica.webp" alt="Pergunta de escolha única" loading="lazy" width="390" height="844"></div><figcaption><b>Escolha única:</b> o toque já marca e avança.</figcaption></figure>
     <figure><div class="fone "><img src="assets/img/app-pergunta-multipla.webp" alt="Pergunta de múltipla escolha" loading="lazy" width="390" height="844"></div><figcaption><b>Múltipla:</b> marque até o limite e toque em Avançar.</figcaption></figure>
     <figure><div class="fone "><img src="assets/img/app-pergunta-aberta.webp" alt="Pergunta aberta" loading="lazy" width="390" height="844"></div><figcaption><b>Aberta:</b> digite, ou use o botão rápido.</figcaption></figure>
     <figure><div class="fone "><img src="assets/img/app-fim.webp" alt="Fim do questionário com a localização registrada" loading="lazy" width="390" height="844"></div><figcaption><b>Fim:</b> confira o GPS e salve.</figcaption></figure>
   </div>
-  <div class="dica" style="margin-top:26px">O GPS começa a buscar a posição no início da entrevista e guarda a mais precisa até o fim. Em local aberto, costuma ficar abaixo de 20 metros. <b>Voltar</b> permite corrigir uma resposta; <b>Cancelar entrevista</b> descarta a entrevista atual. Se o app fechar no meio, ele retoma na mesma pergunta.</div>
+  <div class="itens g2" style="margin-top:30px">
+    <div><b>GPS</b><span>Começa a buscar no início e guarda a posição mais precisa até o fim. Ao ar livre, costuma ficar abaixo de 20 metros.</span></div>
+    <div><b>Voltar e corrigir</b><span>O botão Voltar permite corrigir uma resposta antes de salvar.</span></div>
+    <div><b>Cancelar entrevista</b><span>Descarta só a entrevista atual. As já salvas não são afetadas.</span></div>
+    <div><b>Se o app fechar</b><span>Ao abrir de novo, o Diz! retoma na mesma pergunta.</span></div>
+  </div>
 </div></section>
 
 <section class="etapa" id="exportar"><div class="wrap">
   <div class="num">Etapa 6</div><h2>Exporte o Excel</h2>
   <div class="bloco inv"><div class="fone "><img src="assets/img/app-em-uso.webp" alt="Tela inicial do Diz! com o botão Exportar Excel" loading="lazy" width="390" height="844"></div><div>
-    <ol>
-      <li>Na tela inicial, toque em <b>Exportar Excel</b>. O arquivo vai para a pasta <b>Downloads</b> do celular.</li>
-      <li>Para enviar, abra o app <b>Arquivos</b> do celular, entre em Downloads, segure o dedo sobre o arquivo e toque em <b>Compartilhar</b> (WhatsApp, e-mail, Bluetooth ou Drive).</li>
-    </ol>
-    <p>O nome do arquivo já diz tudo: <b>diz_</b> + pesquisa + entrevistador + número de entrevistas + data e hora.</p>
-    <p>Na planilha, cada <b>linha é uma entrevista</b> e cada <b>coluna é uma resposta</b>, com ID, código único, entrevistador, aparelho, início, conclusão, duração, latitude, longitude, precisão do GPS e o link "abrir mapa".</p>
+    <ol class="cards"><li>Na tela inicial, toque em <b>Exportar Excel</b>. O arquivo vai para a pasta <b>Downloads</b> do celular.</li><li>Para enviar, abra o app <b>Arquivos</b>, entre em Downloads, segure o dedo sobre o arquivo e toque em <b>Compartilhar</b>.</li><li>Escolha WhatsApp, e-mail, Bluetooth ou Drive.</li></ol>
+    <div class="itens "><div><b>O nome do arquivo já diz tudo</b><span>diz_ + pesquisa + entrevistador + número de entrevistas + data e hora.</span></div><div><b>Uma linha por entrevista</b><span>E uma coluna por resposta, mais ID, código único, entrevistador, aparelho, início, conclusão, duração, latitude, longitude, precisão do GPS e o link "abrir mapa".</span></div></div>
   </div></div>
   <div class="planilha"><img src="assets/img/excel-resultado.webp" alt="Planilha do Excel exportada pelo Diz!, com uma linha por entrevista" loading="lazy" width="2600" height="660"></div>
 </div></section>
@@ -151,40 +129,38 @@
 <section class="etapa" id="juntar"><div class="wrap">
   <div class="num">Etapa 7</div><h2>Junte os arquivos e feche a pesquisa</h2>
   <div class="grade g2" style="margin-top:22px">
-    <div class="card"><h3>Poucos aparelhos: copiar e colar</h3><p>Abra a planilha do primeiro aparelho. Nas demais, copie as linhas de entrevistas, <b>sem o cabeçalho</b>, e cole logo abaixo. Como as colunas são as mesmas, tudo se encaixa.</p></div>
-    <div class="card"><h3>Muitos aparelhos: deixe o Excel juntar</h3><p>Coloque todos os arquivos numa mesma pasta. No Excel, vá em <b>Dados → Obter Dados → De Arquivo → Da Pasta</b>, escolha a pasta e clique em <b>Combinar → Combinar e Transformar Dados</b>. Selecione a aba <b>Entrevistas</b>.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 46 305" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0H46V231H0Z" fill="#FFFFFF"/><path d="M0 259H46V305H0Z" fill="#FF6A13"/></svg></div><h3>Poucos aparelhos: copiar e colar</h3><p>Abra a planilha do primeiro aparelho. Nas demais, copie as linhas de entrevistas, <b>sem o cabeçalho</b>, e cole logo abaixo. Como as colunas são as mesmas, tudo se encaixa.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 46 305" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0H46V231H0Z" fill="#FFFFFF"/><path d="M0 259H46V305H0Z" fill="#FF6A13"/></svg></div><h3>Muitos aparelhos: deixe o Excel juntar</h3><p>Coloque todos os arquivos numa mesma pasta. No Excel, vá em <b>Dados → Obter Dados → De Arquivo → Da Pasta</b>, escolha a pasta e clique em <b>Combinar → Combinar e Transformar Dados</b>. Selecione a aba <b>Entrevistas</b>.</p></div>
   </div>
-  <h3 style="margin-top:36px"><span class="sq"></span>Antes de tabular, confira</h3>
-  <ul class="lista" style="max-width:820px">
-    <li><b>Por entrevistador:</b> filtre a coluna Entrevistador e compare a quantidade e o ritmo de cada um.</li>
-    <li><b>Duração:</b> entrevistas muito curtas para o tamanho do questionário merecem atenção.</li>
-    <li><b>Precisão do GPS:</b> valores acima de 100 metros indicam posição imprecisa ou entrevista feita em local fechado.</li>
-    <li><b>Abrir mapa:</b> confira se o local bate com o bairro declarado.</li>
-    <li><b>Código da entrevista:</b> é único. Códigos repetidos indicam o mesmo arquivo colado duas vezes.</li>
-  </ul>
+  <h3 class="subtitulo"><i><svg viewBox="0 0 46 305" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0H46V231H0Z" fill="#FFFFFF"/><path d="M0 259H46V305H0Z" fill="#FF6A13"/></svg></i>Antes de tabular, confira</h3>
+  <div class="itens g2" style="margin-top:20px">
+    <div><b>Por entrevistador</b><span>Filtre a coluna Entrevistador e compare a quantidade e o ritmo de cada um.</span></div>
+    <div><b>Duração</b><span>Entrevistas muito curtas para o tamanho do questionário merecem atenção.</span></div>
+    <div><b>Precisão do GPS</b><span>Acima de 100 metros indica posição imprecisa ou entrevista em local fechado.</span></div>
+    <div><b>Abrir mapa</b><span>Confira se o local bate com o bairro declarado.</span></div>
+    <div><b>Código da entrevista</b><span>É único. Códigos repetidos indicam o mesmo arquivo colado duas vezes.</span></div>
+    <div><b>Linhas em branco</b><span>Apague linhas vazias entre os blocos colados antes de contar.</span></div>
+  </div>
 </div></section>
 
 <section class="etapa" id="encerrar"><div class="wrap">
   <div class="num">Etapa 8</div><h2>Encerre a pesquisa no aparelho</h2>
   <div class="bloco"><div>
-    <p>Quando a pesquisa terminar e as planilhas estiverem salvas, abra o <b>Banco de questionários</b>, toque no questionário e escolha:</p>
-    <ul>
-      <li><b>Apagar entrevistas:</b> limpa as entrevistas e mantém o questionário, para usar de novo.</li>
-      <li><b>Excluir questionário:</b> remove o questionário e as entrevistas dele.</li>
-    </ul>
-    <p>Nos dois casos, o Diz! pede para digitar <b>APAGAR</b> e gera um Excel final antes de apagar.</p>
+    <p style="margin-top:0">Quando a pesquisa terminar e as planilhas estiverem salvas, abra o <b>Banco de questionários</b>, toque no questionário e escolha:</p>
+    <div class="itens "><div><b>Apagar entrevistas</b><span>Limpa as entrevistas e mantém o questionário, para usar de novo.</span></div><div><b>Excluir questionário</b><span>Remove o questionário e as entrevistas dele.</span></div><div><b>Nova rodada da mesma pesquisa</b><span>Use Duplicar: a cópia começa sem entrevistas e o questionário anterior fica guardado no banco.</span></div></div>
+    <div class="alerta">Nos dois casos, o Diz! pede para digitar <b>APAGAR</b> e gera um Excel final antes de apagar.</div>
   </div><div class="fone "><img src="assets/img/app-banco.webp" alt="Banco de questionários do Diz!" loading="lazy" width="390" height="844"></div></div>
 </div></section>
 
 <section class="etapa" id="dicas"><div class="wrap">
   <div class="num">Para o dia de campo</div><h2>Dicas de quem vai para a rua</h2>
   <div class="grade g3" style="margin-top:22px">
-    <div class="card"><div class="ic"><i></i></div><h3>Teste antes</h3><p>Faça uma entrevista de teste em modo avião em cada aparelho antes do primeiro dia de campo.</p></div>
-    <div class="card"><div class="ic"><i></i></div><h3>Um entrevistador por aparelho</h3><p>Assim, o nome nas planilhas sempre corresponde a quem aplicou.</p></div>
-    <div class="card"><div class="ic"><i></i></div><h3>Exporte todo dia</h3><p>Ao fim de cada dia, exporte o Excel e envie para o coordenador. Mantenha a cópia de segurança ligada.</p></div>
-    <div class="card"><div class="ic"><i></i></div><h3>Não limpe o navegador</h3><p>Limpar os dados do Chrome ou desinstalar o app apaga as entrevistas que ainda não foram exportadas.</p></div>
-    <div class="card"><div class="ic"><i></i></div><h3>Bateria e brilho</h3><p>Leve carregador portátil. O GPS consome bateria; reduzir o brilho da tela ajuda.</p></div>
-    <div class="card"><div class="ic"><i></i></div><h3>Lugar aberto</h3><p>O GPS fixa melhor ao ar livre. Dentro de casas e comércios, a posição fica imprecisa.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 46 305" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0H46V231H0Z" fill="#FFFFFF"/><path d="M0 259H46V305H0Z" fill="#FF6A13"/></svg></div><h3>Teste antes</h3><p>Faça uma entrevista de teste em modo avião em cada aparelho antes do primeiro dia de campo.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 46 305" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0H46V231H0Z" fill="#FFFFFF"/><path d="M0 259H46V305H0Z" fill="#FF6A13"/></svg></div><h3>Um entrevistador por aparelho</h3><p>Assim, o nome nas planilhas sempre corresponde a quem aplicou.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 46 305" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0H46V231H0Z" fill="#FFFFFF"/><path d="M0 259H46V305H0Z" fill="#FF6A13"/></svg></div><h3>Exporte todo dia</h3><p>Ao fim de cada dia, exporte o Excel e envie para o coordenador. Mantenha a cópia de segurança ligada.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 46 305" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0H46V231H0Z" fill="#FFFFFF"/><path d="M0 259H46V305H0Z" fill="#FF6A13"/></svg></div><h3>Não limpe o navegador</h3><p>Limpar os dados do Chrome ou desinstalar o app apaga as entrevistas que ainda não foram exportadas.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 46 305" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0H46V231H0Z" fill="#FFFFFF"/><path d="M0 259H46V305H0Z" fill="#FF6A13"/></svg></div><h3>Bateria e brilho</h3><p>Leve carregador portátil. O GPS consome bateria; reduzir o brilho da tela ajuda.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 46 305" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 0H46V231H0Z" fill="#FFFFFF"/><path d="M0 259H46V305H0Z" fill="#FF6A13"/></svg></div><h3>Lugar aberto</h3><p>O GPS fixa melhor ao ar livre. Dentro de casas e comércios, a posição fica imprecisa.</p></div>
   </div>
 </div></section>
 </main>
@@ -192,7 +168,7 @@
   <div><img src="assets/img/logo-branco.svg" alt="Diz!"><p style="margin:0">Pesquisa de campo, mesmo sem sinal.<br>Gratuito, sem cadastro, funciona sem internet.</p></div>
   <div><h4>Diz!</h4><ul><li><a href="app/">Abrir o app</a></li><li><a href="como-funciona.html">Como funciona</a></li><li><a href="sobre.html">Sobre</a></li><li><a href="termos.html">Termos de uso e privacidade</a></li></ul></div>
   <div><h4>Contato</h4><ul><li><a href="mailto:diz.app.br@gmail.com">diz.app.br@gmail.com</a></li><li><a href="https://www.instagram.com/vejaogustavo/" target="_blank" rel="noopener">Instagram @vejaogustavo</a></li><li><a href="https://vejaogustavo.github.io" target="_blank" rel="noopener">vejaogustavo.github.io</a></li></ul></div>
-  <div class="fim"><p>Diz! © 2026. O Diz! é uma ferramenta de apoio: a pesquisa e seus resultados são de responsabilidade de quem a realiza.</p><a class="assina" href="https://vejaogustavo.github.io" target="_blank" rel="noopener" aria-label="Um projeto de Gustavo Valentino, Educação e Comunicação"><small>Um projeto de</small><svg viewBox="0 0 300 70" xmlns="http://www.w3.org/2000/svg" role="img"><text class="n" x="0" y="40" fill="#FFFFFF" font-family="League Gothic, Impact, sans-serif" font-size="46" textLength="300" lengthAdjust="spacing">GUSTAVO VALENTINO</text><text x="1" y="64" fill="#BDBDBD" font-family="Jost, Futura, sans-serif" font-weight="300" font-size="15.5" textLength="298" lengthAdjust="spacing">EDUCAÇÃO E COMUNICAÇÃO</text></svg></a></div>
+  <div class="fim"><p>Diz! © 2026. O Diz! é uma ferramenta de apoio: a pesquisa e seus resultados são de responsabilidade de quem a realiza.</p><a class="assina" href="https://vejaogustavo.github.io" target="_blank" rel="noopener"><small>Um projeto de</small><img src="assets/img/marca-gv-clara.png" alt="Gustavo Valentino · Educação e Comunicação" width="1212" height="305"></a></div>
 </div></footer>
 </body>
 </html>
