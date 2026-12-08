@@ -1,5 +1,5 @@
 // Diz! — mantém o aplicativo e os modelos disponíveis sem internet.
-const CACHE = 'diz-v2';
+const CACHE = 'diz-v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'modelos/Diz-modelo-questionario.xlsx', 'modelos/Diz-modelo-questionario.docx', 'modelos/Diz-texto-para-IA.txt'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });

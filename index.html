@@ -299,6 +299,53 @@ async function parseDocx(buf){
   }
   return parseLines(list);
 }
+/* --- modelo de campo (questionário impresso em Excel): nº na coluna A, pergunta na B, alternativas espalhadas --- */
+function tailOrder(o){ if (/^outro$/i.test(o)) return 0; if (/^nenhum/i.test(o)) return 1; if (/^(branco|nulo)/i.test(o)) return 2; if (NA_RE.test(o)) return 3; return -1; }
+function parseFieldLayout(rows, nums, sheetTitle){
+  const isLabel = v => /:\s*\**\s*$/.test(v);
+  const clean = v => v.replace(/\*/g,'').replace(/:\s*$/,'').trim();
+  let title = '', started = false, cur = null;
+  const header = [], items = [], fields = [];
+  for (const r of nums) {
+    const cells = Object.keys(rows[r]).map(Number).sort((a,b) => a - b).map(c => [c, String(rows[r][c]).trim()]).filter(x => x[1]);
+    if (!cells.length) continue;
+    const a = rows[r][0] != null ? String(rows[r][0]).trim() : '';
+    const numbered = /^\d{1,3}$/.test(a) && cells.length > 1;
+    const lettered = /^[A-Za-z]$/.test(a) && cells.length > 1 && isLabel(cells[1][1]);
+    if (numbered || lettered) {
+      started = true;
+      const rest = cells.filter(x => x[0] !== 0);
+      cur = {text: lettered ? clean(rest[0][1]) : rest[0][1], options:[], profile: lettered}; items.push(cur);
+      for (const [, v] of rest.slice(1)) { if (isLabel(v)) fields.push(clean(v)); else cur.options.push(v); }
+      continue;
+    }
+    if (!started) { for (const [, v] of cells) { if (isLabel(v)) { const l = clean(v); if (!/entrevistador/i.test(l)) header.push(l.charAt(0) + l.slice(1).toLowerCase()); } else if (!title) title = v; } continue; }
+    if (cur) for (const [, v] of cells) { if (isLabel(v)) fields.push(clean(v)); else cur.options.push(v); }
+  }
+  const out = header.map(t => ({text:t, type:'open'}));
+  for (const it of items) {
+    let opts = it.options;
+    if (!it.profile) opts = opts.filter(o => tailOrder(o) < 0).concat(opts.filter(o => tailOrder(o) >= 0).sort((x, y) => tailOrder(x) - tailOrder(y)));
+    out.push(makeQuestion(it.text, opts));
+    if (!it.profile && opts.some(o => /^outro$/i.test(o))) out.push({text:QUAL_OUTRO, type:'open'});
+  }
+  fields.forEach(t => out.push({text:t, type:'open'}));
+  return {title: title || sheetTitle || '', questions: out, layout:'campo'};
+}
+function audit(qs){
+  const w = [], seen = {};
+  qs.forEach((q, i) => {
+    const k = q.text.toLowerCase().replace(/\s+/g,' ').trim();
+    if (/^qual outr/i.test(k)) { /* repete de propósito */ }
+    else if (seen[k] != null) w.push('As perguntas ' + (seen[k] + 1) + ' e ' + (i + 1) + ' têm o mesmo enunciado. No campo e no Excel, só o número as diferencia.');
+    else seen[k] = i;
+    const low = (q.options || []).map(o => o.toLowerCase());
+    const dup = low.filter((o, j) => low.indexOf(o) !== j);
+    if (dup.length) w.push('A pergunta ' + (i + 1) + ' tem alternativa repetida: ' + [...new Set(dup)].join(', ') + '.');
+    if (/___/.test(q.text)) w.push('A pergunta ' + (i + 1) + ' ainda tem "___" para completar.');
+  });
+  return w;
+}
 function colIndex(letters){ let n = 0; for (const ch of letters) n = n * 26 + (ch.charCodeAt(0) - 64); return n - 1; }
 async function parseXlsx(buf){
   const z = await unzip(buf), xp = new DOMParser();
@@ -326,7 +373,11 @@ async function parseXlsx(buf){
   const nums = Object.keys(rows).map(Number).sort((a,b) => a - b);
   let hr = -1, cP = -1;
   for (const r of nums) { for (const c in rows[r]) if (/^pergunta/i.test(rows[r][c])) { hr = r; cP = +c; break; } if (hr > 0) break; }
-  if (hr < 0) throw new Error('Não encontrei a coluna "Pergunta". Use o modelo de Excel do Diz! (Assistente → Baixar modelo Excel).');
+  if (hr < 0) {
+    const f = parseFieldLayout(rows, nums, sh.name);
+    if (f.questions.length) return f;
+    throw new Error('Não reconheci o formato da planilha. Use o modelo de Excel do Diz! (Assistente → Baixar modelo Excel) ou o modelo de campo: número da pergunta na coluna A, enunciado na coluna B e alternativas nas colunas ao lado ou nas linhas de baixo.');
+  }
   let title = '';
   for (const r of nums) { if (r >= hr) break; for (const c in rows[r]) if (/t[íi]tulo/i.test(rows[r][c])) { const nx = rows[r][+c+1]; if (nx) title = nx; } }
   const H = rows[hr]; let cT = -1, cM = -1; const alts = [];
@@ -677,7 +728,12 @@ function previewParsed(f, label){
       h('p',{class:'muted'},'No Excel, use o modelo do Diz! (Assistente → Baixar modelo Excel).')), [{t:'Fechar'}]);
     return;
   }
-  const body = h('div',null, h('p',null, h('b',null, f.title || 'Sem título')), h('p',{class:'muted'}, summary(f.questions) + ' Confira antes de salvar.'), questionList(f.questions));
+  const al = audit(f.questions);
+  const body = h('div',null, h('p',null, h('b',null, f.title || 'Sem título')),
+    f.layout === 'campo' ? h('p',{class:'muted'},'Lido como questionário de campo: "Outro" e "Não opinou" foram para o fim das listas, e cada "Outro" ganhou a pergunta "Qual outro?" logo depois.') : null,
+    h('p',{class:'muted'}, summary(f.questions) + ' Confira antes de salvar.'),
+    al.length ? h('div',{class:'warn'}, h('b',null,'Pontos para conferir'), al.map(x => h('div',{style:'margin-top:6px'},'• ' + x))) : null,
+    questionList(f.questions));
   modal(label || 'Conferir questionário', body, [{t:'Cancelar'},
     {t:'Editar', fn:()=>{ openEditor({id:null, title:f.title || '', questions:f.questions}); }},
     {t:'Salvar', cls:'pri', fn:()=>{ saveNew(f); }}]);
@@ -906,6 +962,7 @@ function renderAssist(){
       h('div',{class:'hint'},'A IA precisa de internet; o Diz! não.')),
     h('div',{class:'card'}, h('div',{class:'kicker'},'COM EXCEL'),
       step(1,'Baixe o modelo e preencha uma pergunta por linha, com as alternativas nas colunas ao lado.'), step(2,'Salve como .xlsx e importe.'),
+      h('div',{class:'hint'},'O Diz! também lê o questionário impresso feito no Excel: número da pergunta na coluna A, enunciado na B e alternativas ao lado ou nas linhas de baixo. É só importar o arquivo como está.'),
       h('button',{class:'sec block', onclick:()=>dl('modelos/Diz-modelo-questionario.xlsx','Diz-modelo-questionario.xlsx')},'Baixar modelo Excel'),
       h('button',{class:'sec block', onclick:pickFile},'Importar arquivo')),
     h('div',{class:'card'}, h('div',{class:'kicker'},'COM WORD'),
