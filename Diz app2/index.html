@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Diz! · Pesquisa de campo</title>
+<style>
+:root{--preto:#111111;--grafite:#2E2E2E;--cinza:#8C8C8C;--branco:#FFFFFF;--laranja:#FF6A13;--laranja-claro:#FFF0E6;--fundo:#F2F2F2;--linha:#D9D9D9;--texto2:#5C5C5C}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--preto);font-size:18px;line-height:1.35}
+#app{max-width:720px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+header{background:var(--preto);color:var(--branco);padding:14px 16px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:19px;font-weight:700}
+header .brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+header .brand svg{height:26px;width:auto;display:block}
+header .sub{font-size:14px;color:#C9C9C9;margin-top:2px;display:flex;justify-content:space-between;gap:8px}
+main{padding:16px;flex:1}
+footer.nav{position:sticky;bottom:0;background:var(--branco);border-top:1px solid var(--linha);padding:10px 16px;display:flex;gap:10px}
+button{font:inherit;border:0;border-radius:10px;padding:16px 18px;cursor:pointer;font-weight:700}
+button:disabled{opacity:.35}
+.pri{background:var(--laranja);color:var(--preto)}
+.sec{background:#E4E4E4;color:var(--preto)}
+.dark{background:var(--grafite);color:var(--branco)}
+.danger{background:#B3261E;color:#fff}
+.big{width:100%;font-size:21px;padding:22px}
+.block{width:100%;margin-top:12px}
+.card{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:16px;margin-bottom:14px}
+.count{font-size:48px;font-weight:800;color:var(--preto);line-height:1}
+.count b{color:var(--laranja)}
+.muted{color:var(--texto2);font-size:15px}
+.q{font-size:22px;font-weight:700;margin:6px 0 16px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--branco);border:2px solid #CFCFCF;border-radius:12px;padding:16px;margin-bottom:10px;font-weight:500;font-size:19px;color:var(--preto)}
+.opt .mk{flex:0 0 26px;height:26px;border:2px solid var(--cinza);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:transparent}
+.opt.multi .mk{border-radius:5px}
+.opt.on{border-color:var(--laranja);background:var(--laranja-claro)}
+.opt.on .mk{background:var(--laranja);border-color:var(--laranja);color:var(--preto)}
+textarea,input[type=text],input[type=number]{font:inherit;width:100%;padding:14px;border:2px solid #CFCFCF;border-radius:10px;background:var(--branco);color:var(--preto)}
+textarea:focus,input:focus{outline:none;border-color:var(--laranja)}
+textarea{min-height:130px;resize:vertical}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:16px}
+.bar{height:6px;background:var(--grafite);border-radius:3px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--laranja)}
+.gps{font-size:13px;padding:2px 8px;border-radius:10px;background:var(--grafite);color:#C9C9C9;white-space:nowrap}
+.gps.ok{background:var(--laranja);color:var(--preto);font-weight:700}
+.link{background:none;color:#C9C9C9;padding:4px 0;font-size:14px;font-weight:500;text-decoration:underline}
+.modal{position:fixed;inset:0;background:rgba(17,17,17,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal .box{background:var(--branco);border-radius:14px;padding:20px;max-width:560px;width:100%;max-height:88vh;overflow:auto;border-top:6px solid var(--laranja)}
+.modal h2{margin:0 0 10px;font-size:20px}
+.row{display:flex;gap:10px;margin-top:16px}
+.row button{flex:1}
+ol.prev{padding-left:22px;font-size:15px}
+ol.prev li{margin-bottom:6px}
+.tag{display:inline-block;font-size:12px;border-radius:8px;padding:1px 7px;background:#E4E4E4;margin-left:4px}
+.warn{background:var(--laranja-claro);border:1px solid var(--laranja);border-radius:10px;padding:12px;font-size:15px;margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--preto);color:#fff;padding:12px 18px;border-radius:24px;font-size:15px;z-index:30;max-width:90%;border-left:5px solid var(--laranja)}
+.hero{background:var(--preto);border-radius:16px;padding:34px 24px 26px;margin-bottom:16px;color:var(--branco)}
+.hero svg{width:62%;max-width:300px;display:block;margin-bottom:18px}
+.hero p{margin:0;font-size:17px;color:#C9C9C9}
+.hero p b{color:var(--branco)}
+.foot{text-align:center;font-size:13px;color:var(--cinza);margin:22px 0 6px}
+
+.kicker{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--laranja);margin-bottom:6px}
+.card .kicker{color:#C2410C}
+.stitle{font-size:19px;font-weight:800;margin-bottom:10px;line-height:1.25}
+.sec-title{font-size:13px;font-weight:800;letter-spacing:.9px;color:var(--texto2);margin:24px 0 10px;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.grid2 button{padding:14px 8px;font-size:16px}
+.item{display:block;width:100%;text-align:left;background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:14px 16px;margin-bottom:10px;font-weight:400;color:var(--preto)}
+.item b{display:block;font-size:18px;margin-bottom:4px;line-height:1.25}
+.item .muted{display:block;font-size:14px}
+.item .small{margin-top:4px;font-weight:700}
+.badge{display:inline-block;background:var(--laranja);color:var(--preto);font-size:11px;font-weight:800;letter-spacing:.6px;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+.qcard{background:var(--branco);border:1px solid var(--linha);border-left:5px solid var(--preto);border-radius:12px;padding:14px;margin-bottom:14px}
+.qcard:focus-within{border-left-color:var(--laranja)}
+.qcard textarea{min-height:0;font-size:17px}
+.qcard label{font-size:14px;margin:12px 0 6px}
+.qhead{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.qhead b{flex:1;font-size:13px;letter-spacing:.9px;color:var(--texto2)}
+.mini{padding:8px 0;width:40px;font-size:16px;background:#ECECEC;border-radius:8px;color:var(--preto)}
+.seg{display:flex;gap:6px;margin:10px 0 2px}
+.seg button{flex:1;padding:10px 4px;font-size:14px;background:#ECECEC;color:var(--preto)}
+.seg button.on{background:var(--preto);color:var(--branco)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{padding:8px 10px;font-size:13px;background:var(--laranja-claro);border:1px solid var(--laranja);color:var(--preto)}
+.hint{font-size:13px;color:var(--texto2);margin-top:6px}
+.step{display:flex;gap:10px;margin:8px 0;font-size:15px;align-items:flex-start}
+.step i{flex:0 0 24px;height:24px;border-radius:50%;background:var(--laranja);color:var(--preto);font-style:normal;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.actions button{width:100%;margin-top:10px}
+.actions button.left{text-align:left;font-weight:600;font-size:16px}
+.modal .row{flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* =====================================================================
+   Diz! — pesquisa de campo offline
+   Banco de questionários · editor · modelos · assistente · coleta · Excel
+   ===================================================================== */
+
+/* ================= Constantes ================= */
+const NR = 'Não respondeu';
+const QUAL_OUTRO = 'Qual outro? (somente para quem respondeu "Outro" na pergunta anterior)';
+const NA_RE = /^(n[ãa]o\s+(opinou|sabe|soube|respondeu|quis responder|lembra)|ns\s*\/\s*nr|prefere\s+n[ãa]o\s+(dizer|responder))\.?$/i;
+const TAIL_RE = /^(outr[oa]s?|nenhum[a]?|branco\s*\/?\s*nulo|branco|nulo)$/i;
+const NUMW = {duas:2,dois:2,'três':3,tres:3,quatro:4,cinco:5,seis:6};
+const TAG_RE = /\s*[\(\[]\s*(aberta|[úu]nica|m[úu]ltipla)(?:\s*[,;:\-]?\s*at[ée]\s*(\d+))?\s*[\)\]]\s*$/i;
+const PROMPT_IA = "Você é especialista em pesquisa de opinião e vai me ajudar a montar um questionário de pesquisa de campo para o aplicativo Diz!, aplicado por entrevistadores no celular, na rua.\n\nANTES DE ESCREVER, faça-me estas perguntas, uma de cada vez, e espere as minhas respostas:\n1. Qual é o tema e o objetivo da pesquisa?\n2. Onde ela será aplicada e quem será entrevistado?\n3. Quantas perguntas, no máximo? (Na rua, o ideal é de 10 a 25.)\n4. Quer incluir no fim o bloco de perfil do entrevistado (sexo, idade, escolaridade, renda, religião e bairro)?\n5. Há perguntas, nomes ou alternativas que precisam aparecer obrigatoriamente?\n\nBOAS PRÁTICAS QUE VOCÊ DEVE SEGUIR\n- Uma ideia por pergunta, em linguagem simples e neutra, sem induzir a resposta.\n- No Diz!, toda pergunta é obrigatória. Por isso, inclua uma saída como \"Não sabe\", \"Não opinou\" ou \"Não respondeu\" sempre que fizer sentido.\n- Sobre um mesmo tema, a pergunta espontânea (sem lista de opções) vem antes da estimulada (com lista).\n- Quando houver a alternativa \"Outro\", crie logo em seguida a pergunta aberta: Qual outro? (somente para quem respondeu \"Outro\" na pergunta anterior)\n- Deixe \"Outro\", \"Nenhum\", \"Branco/Nulo\" e \"Não opinou\" sempre no fim da lista de alternativas.\n- As perguntas de perfil do entrevistado vão no fim.\n\nFORMATO DE SAÍDA (obrigatório, para o aplicativo reconhecer)\n- Primeira linha: o título da pesquisa.\n- Cada pergunta começa com número e ponto. Exemplo: 1. Como você avalia a iluminação da sua rua?\n- As alternativas vêm logo abaixo da pergunta, uma por linha, com letra e ponto. Exemplo: A. Boa\n- Pergunta sem alternativas é uma pergunta aberta: o entrevistador digita a resposta e o app mostra o botão \"Não respondeu\".\n- Pergunta aberta com o botão \"Não opinou\" no lugar de \"Não respondeu\": coloque como única alternativa A. Não opinou\n- Múltipla escolha: escreva no enunciado \"Marque até 2\" (ou outro número).\n- Se precisar forçar o tipo, termine o enunciado com (aberta), (única) ou (múltipla, até 3).\n- Deixe uma linha em branco entre as perguntas.\n- Não use negrito, tabelas, emojis nem comentários. Entregue apenas o questionário, dentro de um bloco de código, para eu copiar com um toque.\n\nEXEMPLO DO FORMATO\n\nPesquisa de opinião — Bairro Centro\n\n1. Como você avalia a iluminação da sua rua?\nA. Ótima\nB. Boa\nC. Regular\nD. Ruim\nE. Péssima\nF. Não opinou\n\n2. Qual é o principal problema do seu bairro hoje?\nA. Não opinou\n\n3. Quais as 3 maiores prioridades para o bairro? Marque até 3\nA. Saúde\nB. Segurança\nC. Transporte\nD. Saneamento\nE. Outro\nF. Não opinou\n\n4. Qual outro? (somente para quem respondeu \"Outro\" na pergunta anterior)\n\n5. Sexo\nA. Feminino\nB. Masculino\n\nAgora comece fazendo a primeira pergunta.\n";
+
+/* ================= Armazenamento ================= */
+const K = {cfg:'diz:cfg', list:'diz:surveys', act:'diz:active', draft:'diz:draft', edit:'diz:edit',
+  s: id => 'diz:s:' + id, seq: id => 'diz:seq:' + id, i: id => 'diz:i:' + id + ':'};
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+const lsSet = (k, v) => { localStorage.setItem(k, JSON.stringify(v)); };
+const clone = o => JSON.parse(JSON.stringify(o));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+let cfg = lsGet(K.cfg, null) || {entrevistador:'', aparelho:'', backupN:10, deviceId: Math.random().toString(36).slice(2,6).toUpperCase()};
+let draft = lsGet(K.draft, null), ed = lsGet(K.edit, null), form = null;
+let view = 'home', pos = 0, gpsWatch = null;
+function saveCfg(){ lsSet(K.cfg, cfg); }
+function keysWith(prefix){ const out = []; for (let n = 0; n < localStorage.length; n++) { const k = localStorage.key(n); if (k && k.indexOf(prefix) === 0) out.push(k); } return out; }
+function surveys(){ return lsGet(K.list, []); }
+function getSurvey(id){ return id ? lsGet(K.s(id), null) : null; }
+function activeId(){ return lsGet(K.act, null); }
+function activeSurvey(){ return getSurvey(activeId()); }
+function saveSurvey(sv){
+  sv.upd = Date.now(); lsSet(K.s(sv.id), sv);
+  const L = surveys().filter(x => x.id !== sv.id); L.unshift({id:sv.id, title:sv.title}); lsSet(K.list, L);
+}
+function interviews(id){ return keysWith(K.i(id)).map(k => lsGet(k, null)).filter(Boolean).sort((a,b) => a.id - b.id); }
+function countInterviews(id){ return keysWith(K.i(id)).length; }
+function clearInterviews(id){ keysWith(K.i(id)).forEach(k => localStorage.removeItem(k)); localStorage.removeItem(K.seq(id)); }
+function deleteSurvey(id){
+  clearInterviews(id); localStorage.removeItem(K.s(id));
+  lsSet(K.list, surveys().filter(x => x.id !== id));
+  if (activeId() === id) localStorage.removeItem(K.act);
+}
+function setActive(id){
+  if (draft && draft.sid !== id) { toast('Conclua ou cancele a entrevista em andamento antes de trocar de questionário.'); return false; }
+  lsSet(K.act, id); return true;
+}
+if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(()=>{}); }
+
+/* ================= Marca ================= */
+const LOGO = {D:'M0 0H129L166 46V259L128 305H0Z M46 46V259H121V46Z', iDot:'M194 0H240V46H194Z', iStem:'M194 74H240V305H194Z',
+  Z:'M269 0H398L434 46L315 259H434V305H307L269 259L388 46H269Z', xBar:'M463 0H509V231H463Z', xDot:'M463 259H509V305H463Z'};
+function logo(fg, dot){
+  const w = document.createElement('div');
+  w.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 509 305" role="img" aria-label="Diz!"><path fill-rule="evenodd" fill="' + fg + '" d="' + LOGO.D + '"/>' +
+    '<path fill="' + fg + '" d="' + LOGO.iStem + '"/><path fill="' + fg + '" d="' + LOGO.Z + '"/><path fill="' + fg + '" d="' + LOGO.xBar + '"/>' +
+    '<path fill="' + dot + '" d="' + LOGO.iDot + '"/><path fill="' + dot + '" d="' + LOGO.xDot + '"/></svg>';
+  return w.firstChild;
+}
+const brandLogo = () => logo('#FFFFFF', '#FF6A13');
+
+/* ================= Utilidades de tela ================= */
+const app = document.getElementById('app');
+function h(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  if (attrs) for (const a in attrs) {
+    if (attrs[a] == null || attrs[a] === false) continue;
+    if (a === 'class') e.className = attrs[a];
+    else if (a.slice(0,2) === 'on') e.addEventListener(a.slice(2), attrs[a]);
+    else if (a === 'disabled') e.disabled = !!attrs[a];
+    else if (a === 'value') e.value = attrs[a];
+    else e.setAttribute(a, attrs[a]);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+function toast(msg){ document.querySelectorAll('.toast').forEach(t => t.remove()); const t = h('div',{class:'toast'},msg); document.body.append(t); setTimeout(()=>t.remove(), 3800); }
+function modal(title, body, buttons){
+  const m = h('div',{class:'modal'});
+  const close = () => m.remove();
+  m.append(h('div',{class:'box'}, h('h2',null,title), body,
+    h('div',{class:'row'}, buttons.map(b => h('button',{class:b.cls||'sec', onclick:()=>{ if (b.fn && b.fn() === false) return; close(); }}, b.t)))));
+  document.body.append(m); return close;
+}
+function sheet(title, sub, acts){
+  const m = h('div',{class:'modal'}); const close = () => m.remove();
+  m.append(h('div',{class:'box'}, h('h2',null,title), sub ? h('p',{class:'muted', style:'margin-top:0'}, sub) : null,
+    h('div',{class:'actions'}, acts.map(([t, cls, fn]) => h('button',{class:cls, onclick:()=>{ close(); fn(); }}, t)),
+      h('button',{class:'sec', onclick:close}, 'Fechar'))));
+  document.body.append(m);
+}
+const pad = n => String(n).padStart(2,'0');
+const lines = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
+const slug = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w ]+/g,' ').trim().replace(/\s+/g,'-').toLowerCase();
+function go2(v){ view = v; render(); window.scrollTo(0,0); }
+function download(blob, name){
+  const url = URL.createObjectURL(blob), a = h('a',{href:url, download:name});
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/* ================= Leitura de questionários ================= */
+function inferType(text, options){
+  if (!options.length) return {type:'open'};
+  if (options.every(o => NA_RE.test(o))) return {type:'open', quick:options.slice()};
+  const m = /at[ée]\s+(\d+|duas|dois|tr[êe]s|quatro|cinco|seis)\b/i.exec(text);
+  if (m && /marque|escolha|cite|indique|selecione|assinale|aponte/i.test(text)) {
+    const mx = Math.min(options.length, parseInt(m[1],10) || NUMW[m[1].toLowerCase()] || 2);
+    return mx >= 2 ? {type:'multi', max:mx} : {type:'single'};
+  }
+  if (/marque tod[oa]s|marque quant[oa]s/i.test(text)) return {type:'multi', max:options.length};
+  return {type:'single'};
+}
+function makeQuestion(text, options, forced){
+  text = String(text || '').trim(); options = (options || []).map(o => String(o).trim()).filter(Boolean);
+  const tg = TAG_RE.exec(text);
+  if (tg) { text = text.replace(TAG_RE, '').trim(); forced = {type: /^ab/i.test(tg[1]) ? 'open' : /^m/i.test(tg[1]) ? 'multi' : 'single', max: tg[2] ? parseInt(tg[2],10) : 0}; }
+  let t = forced && forced.type ? {type:forced.type, max:forced.max} : inferType(text, options);
+  if (t.type === 'open') return options.length ? {text, type:'open', quick: t.quick || options} : {text, type:'open'};
+  if (options.length < 2) return options.length ? {text, type:'single', options} : {text, type:'open'};
+  if (t.type === 'multi') {
+    const mx = Math.min(options.length, t.max || options.length);
+    return mx >= 2 ? {text, type:'multi', options, max:mx} : {text, type:'single', options};
+  }
+  return {text, type:'single', options};
+}
+function parseLines(list){
+  // list: [{text, hint}]  hint: 'q' pergunta, 'o' alternativa, 'h' título de seção
+  const qRe = /^\s*(\d{1,3})\s*[.)\-–]\s*(\S.*)$/, oRe = /^\s*(?:[A-Za-z]\s*[.)]|[-•*▪◦☐○])\s*(\S.*)$/;
+  const raw = [], pre = []; let cur = null;
+  for (const ln of list) {
+    const t = String(ln.text || '').replace(/\*\*/g,'').replace(/^\s*#{1,6}\s*/,'').replace(/^\s*>\s?/,'').replace(/\s+/g,' ').trim();
+    if (!t || /^```/.test(t)) continue;
+    const mq = qRe.exec(t);
+    if (mq || ln.hint === 'q') { cur = {text: mq ? mq[2] : t, options:[]}; raw.push(cur); continue; }
+    if (!cur) { pre.push(t); continue; }
+    if (ln.hint === 'h') continue;
+    const mo = oRe.exec(t);
+    cur.options.push(mo ? mo[1].trim() : t);
+  }
+  return {title: pre[0] || '', questions: raw.map(q => makeQuestion(q.text, q.options))};
+}
+function parseText(str){ return parseLines(String(str || '').split(/\r?\n/).map(t => ({text:t}))); }
+
+/* --- leitor mínimo de .zip (docx/xlsx), sem bibliotecas externas --- */
+async function unzip(buf){
+  const dv = new DataView(buf), u8 = new Uint8Array(buf); let e = buf.byteLength - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('Arquivo inválido ou corrompido.');
+  const total = dv.getUint16(e+10, true); let p = dv.getUint32(e+16, true); const out = {};
+  const dec = new TextDecoder();
+  for (let n = 0; n < total; n++) {
+    const method = dv.getUint16(p+10, true), csize = dv.getUint32(p+20, true), nlen = dv.getUint16(p+28, true),
+          xlen = dv.getUint16(p+30, true), clen = dv.getUint16(p+32, true), off = dv.getUint32(p+42, true);
+    const name = dec.decode(u8.subarray(p+46, p+46+nlen));
+    if (/\.(xml|rels)$/i.test(name)) {
+      const ds = off + 30 + dv.getUint16(off+26, true) + dv.getUint16(off+28, true);
+      const data = u8.subarray(ds, ds+csize);
+      if (method === 0) out[name] = dec.decode(data);
+      else {
+        if (typeof DecompressionStream === 'undefined') throw new Error('Navegador desatualizado: atualize o Chrome para importar arquivos.');
+        const s = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        out[name] = await new Response(s).text();
+      }
+    }
+    p += 46 + nlen + xlen + clen;
+  }
+  return out;
+}
+async function parseDocx(buf){
+  const z = await unzip(buf);
+  if (!z['word/document.xml']) throw new Error('Não encontrei o texto do documento do Word.');
+  const xp = new DOMParser(), first = (el, tag) => el.getElementsByTagName(tag)[0], fmt = {};
+  if (z['word/numbering.xml']) {
+    const nd = xp.parseFromString(z['word/numbering.xml'], 'application/xml'), abs = {};
+    for (const a of nd.getElementsByTagName('w:abstractNum')) {
+      const m = {}; for (const l of a.getElementsByTagName('w:lvl')) { const nf = first(l,'w:numFmt'); m[l.getAttribute('w:ilvl')] = nf ? nf.getAttribute('w:val') : ''; }
+      abs[a.getAttribute('w:abstractNumId')] = m;
+    }
+    for (const nm of nd.getElementsByTagName('w:num')) { const a = first(nm,'w:abstractNumId'); if (a) fmt[nm.getAttribute('w:numId')] = abs[a.getAttribute('w:val')] || {}; }
+  }
+  const doc = xp.parseFromString(z['word/document.xml'], 'application/xml'), list = [];
+  const inTable = n => { for (let a = n.parentNode; a; a = a.parentNode) if (a.nodeName === 'w:tbl') return true; return false; };
+  for (const p of doc.getElementsByTagName('w:p')) {
+    if (inTable(p)) continue; // caixas de instrução em tabela são ignoradas
+    let text = '';
+    const walk = n => { for (const c of n.childNodes) { if (c.nodeName === 'w:t') text += c.textContent; else if (c.nodeName === 'w:tab' || c.nodeName === 'w:br') text += ' '; else if (c.nodeName !== 'w:pPr' && c.nodeName !== 'w:del') walk(c); } };
+    walk(p);
+    let hint = null; const ppr = first(p,'w:pPr');
+    if (ppr) {
+      const st = first(ppr,'w:pStyle'), np = first(ppr,'w:numPr');
+      if (st && /^(heading|t[ií]tulo|title)/i.test(st.getAttribute('w:val')||'')) hint = 'h';
+      if (np) {
+        const id = first(np,'w:numId'), lv = first(np,'w:ilvl');
+        const nf = id ? (fmt[id.getAttribute('w:val')] || {})[lv ? lv.getAttribute('w:val') : '0'] : '';
+        hint = (nf === 'decimal' || nf === 'decimalZero') ? 'q' : 'o';
+      }
+    }
+    list.push({text, hint});
+  }
+  return parseLines(list);
+}
+/* --- modelo de campo (questionário impresso em Excel): nº na coluna A, pergunta na B, alternativas espalhadas --- */
+function tailOrder(o){ if (/^outro$/i.test(o)) return 0; if (/^nenhum/i.test(o)) return 1; if (/^(branco|nulo)/i.test(o)) return 2; if (NA_RE.test(o)) return 3; return -1; }
+function parseFieldLayout(rows, nums, sheetTitle){
+  const isLabel = v => /:\s*\**\s*$/.test(v);
+  const clean = v => v.replace(/\*/g,'').replace(/:\s*$/,'').trim();
+  let title = '', started = false, cur = null;
+  const header = [], items = [], fields = [];
+  for (const r of nums) {
+    const cells = Object.keys(rows[r]).map(Number).sort((a,b) => a - b).map(c => [c, String(rows[r][c]).trim()]).filter(x => x[1]);
+    if (!cells.length) continue;
+    const a = rows[r][0] != null ? String(rows[r][0]).trim() : '';
+    const numbered = /^\d{1,3}$/.test(a) && cells.length > 1;
+    const lettered = /^[A-Za-z]$/.test(a) && cells.length > 1 && isLabel(cells[1][1]);
+    if (numbered || lettered) {
+      started = true;
+      const rest = cells.filter(x => x[0] !== 0);
+      cur = {text: lettered ? clean(rest[0][1]) : rest[0][1], options:[], profile: lettered}; items.push(cur);
+      for (const [, v] of rest.slice(1)) { if (isLabel(v)) fields.push(clean(v)); else cur.options.push(v); }
+      continue;
+    }
+    if (!started) { for (const [, v] of cells) { if (isLabel(v)) { const l = clean(v); if (!/entrevistador/i.test(l)) header.push(l.charAt(0) + l.slice(1).toLowerCase()); } else if (!title) title = v; } continue; }
+    if (cur) for (const [, v] of cells) { if (isLabel(v)) fields.push(clean(v)); else cur.options.push(v); }
+  }
+  const out = header.map(t => ({text:t, type:'open'}));
+  for (const it of items) {
+    let opts = it.options;
+    if (!it.profile) opts = opts.filter(o => tailOrder(o) < 0).concat(opts.filter(o => tailOrder(o) >= 0).sort((x, y) => tailOrder(x) - tailOrder(y)));
+    out.push(makeQuestion(it.text, opts));
+    if (!it.profile && opts.some(o => /^outro$/i.test(o))) out.push({text:QUAL_OUTRO, type:'open'});
+  }
+  fields.forEach(t => out.push({text:t, type:'open'}));
+  return {title: title || sheetTitle || '', questions: out, layout:'campo'};
+}
+function audit(qs){
+  const w = [], seen = {};
+  qs.forEach((q, i) => {
+    const k = q.text.toLowerCase().replace(/\s+/g,' ').trim();
+    if (/^qual outr/i.test(k)) { /* repete de propósito */ }
+    else if (seen[k] != null) w.push('As perguntas ' + (seen[k] + 1) + ' e ' + (i + 1) + ' têm o mesmo enunciado. No campo e no Excel, só o número as diferencia.');
+    else seen[k] = i;
+    const low = (q.options || []).map(o => o.toLowerCase());
+    const dup = low.filter((o, j) => low.indexOf(o) !== j);
+    if (dup.length) w.push('A pergunta ' + (i + 1) + ' tem alternativa repetida: ' + [...new Set(dup)].join(', ') + '.');
+    if (/___/.test(q.text)) w.push('A pergunta ' + (i + 1) + ' ainda tem "___" para completar.');
+  });
+  return w;
+}
+function colIndex(letters){ let n = 0; for (const ch of letters) n = n * 26 + (ch.charCodeAt(0) - 64); return n - 1; }
+async function parseXlsx(buf){
+  const z = await unzip(buf), xp = new DOMParser();
+  const X = n => z[n] ? xp.parseFromString(z[n], 'application/xml') : null;
+  const wb = X('xl/workbook.xml'); if (!wb) throw new Error('Não encontrei a planilha no arquivo.');
+  const rel = {}, rels = X('xl/_rels/workbook.xml.rels');
+  if (rels) for (const r of rels.getElementsByTagName('Relationship')) rel[r.getAttribute('Id')] = r.getAttribute('Target');
+  const sheets = [...wb.getElementsByTagName('sheet')].map(s => ({name: s.getAttribute('name') || '', rid: s.getAttribute('r:id')}));
+  const sh = sheets.find(s => /question[áa]rio/i.test(s.name)) || sheets[0];
+  if (!sh) throw new Error('A planilha está vazia.');
+  let target = String(rel[sh.rid] || 'worksheets/sheet1.xml').replace(/^\/?xl\//,'').replace(/^\//,'');
+  const doc = X('xl/' + target); if (!doc) throw new Error('Não consegui abrir a aba "' + sh.name + '".');
+  const ss = [], sst = X('xl/sharedStrings.xml');
+  if (sst) for (const si of sst.getElementsByTagName('si')) { let t = ''; for (const x of si.getElementsByTagName('t')) if (x.parentNode.nodeName !== 'rPh') t += x.textContent; ss.push(t); }
+  const rows = {};
+  for (const c of doc.getElementsByTagName('c')) {
+    const m = /^([A-Z]+)(\d+)$/.exec(c.getAttribute('r') || ''); if (!m) continue;
+    const t = c.getAttribute('t'), vv = c.getElementsByTagName('v')[0]; let v = '';
+    if (t === 's') v = vv ? (ss[+vv.textContent] || '') : '';
+    else if (t === 'inlineStr') { for (const x of c.getElementsByTagName('t')) v += x.textContent; }
+    else v = vv ? vv.textContent : '';
+    v = String(v).trim(); if (v === '') continue;
+    (rows[+m[2]] = rows[+m[2]] || {})[colIndex(m[1])] = v;
+  }
+  const nums = Object.keys(rows).map(Number).sort((a,b) => a - b);
+  let hr = -1, cP = -1;
+  for (const r of nums) { for (const c in rows[r]) if (/^pergunta/i.test(rows[r][c])) { hr = r; cP = +c; break; } if (hr > 0) break; }
+  if (hr < 0) {
+    const f = parseFieldLayout(rows, nums, sh.name);
+    if (f.questions.length) return f;
+    throw new Error('Não reconheci o formato da planilha. Use o modelo de Excel do Diz! (Assistente → Baixar modelo Excel) ou o modelo de campo: número da pergunta na coluna A, enunciado na coluna B e alternativas nas colunas ao lado ou nas linhas de baixo.');
+  }
+  let title = '';
+  for (const r of nums) { if (r >= hr) break; for (const c in rows[r]) if (/t[íi]tulo/i.test(rows[r][c])) { const nx = rows[r][+c+1]; if (nx) title = nx; } }
+  const H = rows[hr]; let cT = -1, cM = -1; const alts = [];
+  for (const c in H) {
+    const v = H[c], ci = +c;
+    if (ci === cP) continue;
+    if (/^tipo/i.test(v)) cT = ci; else if (/m[áa]x/i.test(v)) cM = ci;
+    else if (/altern|op[çc][ãa]o|resposta/i.test(v)) alts.push(ci);
+  }
+  alts.sort((a,b) => a - b);
+  const questions = [];
+  for (const r of nums) {
+    if (r <= hr) continue;
+    const row = rows[r], text = row[cP]; if (!text) continue;
+    const options = alts.map(c => row[c]).filter(Boolean);
+    const tp = cT >= 0 ? String(row[cT] || '') : '';
+    let forced = null;
+    if (/aberta/i.test(tp)) forced = {type:'open'};
+    else if (/m[úu]ltipla/i.test(tp)) forced = {type:'multi', max: parseInt(row[cM], 10) || 0};
+    else if (/[úu]nica|escolha/i.test(tp)) forced = {type:'single'};
+    questions.push(makeQuestion(text, options, forced));
+  }
+  return {title, questions};
+}
+function qToText(q, n){
+  const L = String.fromCharCode;
+  let tag = '', opts = [];
+  if (q.type === 'open') {
+    const qk = q.quick || [NR];
+    if (!(qk.length === 1 && qk[0] === NR)) { opts = qk; if (!qk.every(o => NA_RE.test(o))) tag = ' (aberta)'; }
+  } else {
+    opts = q.options;
+    const inf = inferType(q.text, q.options);
+    if (q.type === 'multi' && !(inf.type === 'multi' && inf.max === q.max)) tag = ' (múltipla, até ' + q.max + ')';
+    if (q.type === 'single' && inf.type !== 'single') tag = ' (única)';
+  }
+  let s = n + '. ' + q.text + tag + '\n';
+  opts.forEach((o, i) => { s += (i < 26 ? L(65 + i) : 'Z' + (i - 25)) + '. ' + o + '\n'; });
+  return s + '\n';
+}
+function formToText(sv){ return sv.title + '\n\n' + sv.questions.map((q, i) => qToText(q, i + 1)).join(''); }
+
+/* ================= Modelos e blocos prontos ================= */
+const ESCALA = 'A. Ótimo\nB. Bom\nC. Regular\nD. Ruim\nE. Péssimo\nF. Não opinou';
+const NOTA = Array.from({length:11}, (_, i) => String.fromCharCode(65 + i) + '. ' + i).join('\n');
+const PERFIL = `90. Sexo
+A. Feminino
+B. Masculino
+
+91. Idade
+A. 16 a 24 anos
+B. 25 a 34 anos
+C. 35 a 44 anos
+D. 45 a 59 anos
+E. 60 anos ou mais
+
+92. Escolaridade
+A. Analfabeto
+B. Lê e escreve
+C. Ensino fundamental
+D. Ensino médio
+E. Ensino superior
+
+93. Renda familiar
+A. Até 2 salários mínimos
+B. De 2 a 5 salários mínimos
+C. Mais de 5 salários mínimos
+D. Não respondeu
+
+94. Religião
+A. Católica
+B. Evangélica
+C. Espírita
+D. Outra
+E. Sem religião
+F. Não respondeu
+
+95. Bairro
+`;
+const MODELOS = [
+ {nome:'Avaliação da gestão municipal', desc:'Aprovação do(a) prefeito(a), nota de 0 a 10, serviços no bairro e principal problema, com perfil do entrevistado.', texto:`Avaliação da gestão municipal
+
+1. Como você avalia a administração do(a) prefeito(a) ___?
+${ESCALA}
+
+2. Que nota de 0 a 10 você dá para a administração municipal?
+${NOTA}
+L. Não opinou
+
+3. Como você avalia a SAÚDE no seu bairro?
+${ESCALA}
+
+4. Como você avalia a EDUCAÇÃO no seu bairro?
+${ESCALA}
+
+5. Como você avalia o TRANSPORTE no seu bairro?
+${ESCALA}
+
+6. Como você avalia a SEGURANÇA no seu bairro?
+${ESCALA}
+
+7. Como você avalia a LIMPEZA URBANA no seu bairro?
+${ESCALA}
+
+8. Na sua opinião, a cidade está melhor, igual ou pior do que há um ano?
+A. Melhor
+B. Igual
+C. Pior
+D. Não opinou
+
+9. Qual o principal problema do seu bairro hoje?
+A. Não opinou
+
+${PERFIL}`},
+ {nome:'Intenção de voto (modelo)', desc:'Espontânea, estimulada com "Outro", rejeição e certeza do voto. Troque "Candidato A, B, C, D" pelos nomes. Pesquisa eleitoral divulgada ao público exige registro na Justiça Eleitoral.', texto:`Intenção de voto
+
+1. Qual o seu interesse pela eleição para ___ deste ano?
+A. Muito
+B. Algum
+C. Pouco
+D. Nenhum
+E. Não opinou
+
+2. Se a eleição para ___ fosse hoje, em quem você votaria?
+A. Não opinou
+
+3. E se os candidatos fossem estes, em quem você votaria para ___?
+A. Candidato A
+B. Candidato B
+C. Candidato C
+D. Candidato D
+E. Outro
+F. Branco/Nulo
+G. Nenhum
+H. Não opinou
+
+4. ${QUAL_OUTRO}
+
+5. Em qual destes candidatos você não votaria de jeito nenhum? Marque até 2
+A. Candidato A
+B. Candidato B
+C. Candidato C
+D. Candidato D
+E. Votaria em qualquer um
+F. Não opinou
+
+6. O seu voto está decidido ou ainda pode mudar?
+A. Está decidido
+B. Ainda pode mudar
+C. Não opinou
+
+7. Independentemente do seu voto, quem você acha que vai vencer?
+A. Candidato A
+B. Candidato B
+C. Candidato C
+D. Candidato D
+E. Não opinou
+
+${PERFIL}`},
+ {nome:'Demandas do bairro', desc:'Prioridades da comunidade (múltipla escolha com "Outro"), serviços urbanos e sugestão livre, com perfil do entrevistado.', texto:`Demandas do bairro
+
+1. Há quanto tempo você mora neste bairro?
+A. Menos de 1 ano
+B. De 1 a 5 anos
+C. De 6 a 10 anos
+D. Mais de 10 anos
+E. Não mora no bairro
+
+2. Quais as 3 maiores prioridades para o seu bairro? Marque até 3
+A. Saúde
+B. Educação
+C. Segurança
+D. Transporte
+E. Saneamento
+F. Iluminação
+G. Pavimentação
+H. Emprego
+I. Lazer
+J. Outro
+K. Não opinou
+
+3. ${QUAL_OUTRO}
+
+4. Como você avalia a iluminação pública da sua rua?
+${ESCALA}
+
+5. Como você avalia o recolhimento de lixo na sua rua?
+${ESCALA}
+
+6. Você participaria de reuniões da associação de moradores?
+A. Sim
+B. Talvez
+C. Não
+D. Não opinou
+
+7. Que sugestão você daria para melhorar o bairro?
+A. Não opinou
+
+${PERFIL}`},
+ {nome:'Satisfação com atendimento', desc:'Para serviços públicos ou empresas: atendimento, resolução, tempo de espera e recomendação de 0 a 10.', texto:`Satisfação com atendimento
+
+1. Qual serviço ou setor você utilizou?
+
+2. Como você avalia o atendimento recebido?
+${ESCALA}
+
+3. O seu problema ou pedido foi resolvido?
+A. Sim, totalmente
+B. Sim, em parte
+C. Não
+D. Ainda não sabe
+
+4. Quanto tempo você esperou para ser atendido?
+A. Até 15 minutos
+B. De 15 a 30 minutos
+C. De 30 minutos a 1 hora
+D. Mais de 1 hora
+E. Não lembra
+
+5. De 0 a 10, quanto você recomendaria este serviço a um amigo ou familiar?
+${NOTA}
+
+6. O que poderia melhorar?
+A. Não opinou
+
+7. Sexo
+A. Feminino
+B. Masculino
+
+8. Idade
+A. 16 a 24 anos
+B. 25 a 34 anos
+C. 35 a 44 anos
+D. 45 a 59 anos
+E. 60 anos ou mais
+`},
+ {nome:'Avaliação de aulas (alunos)', desc:'Para alunos avaliarem as aulas: escala de concordância, ritmo, preferências (múltipla) e perguntas abertas.', texto:`Avaliação das aulas
+
+1. Qual é o seu ano escolar?
+A. 6º ano
+B. 7º ano
+C. 8º ano
+D. 9º ano
+E. Ensino médio
+
+2. O professor explica a matéria de um jeito que eu consigo entender.
+A. Concordo muito
+B. Concordo
+C. Discordo
+D. Discordo muito
+
+3. Quando tenho dúvida, o professor me ajuda a entender.
+A. Concordo muito
+B. Concordo
+C. Discordo
+D. Discordo muito
+
+4. As aulas são interessantes e prendem minha atenção.
+A. Concordo muito
+B. Concordo
+C. Discordo
+D. Discordo muito
+
+5. O professor trata todos os alunos com respeito.
+A. Concordo muito
+B. Concordo
+C. Discordo
+D. Discordo muito
+
+6. Os exercícios me ajudam a aprender a matéria.
+A. Concordo muito
+B. Concordo
+C. Discordo
+D. Discordo muito
+
+7. O tempo da aula é:
+A. Curto demais
+B. Adequado
+C. Longo demais
+
+8. O que você gostaria de ter nas aulas? Marque até 3
+A. Vídeos
+B. Jogos e desafios
+C. Atividades práticas
+D. Trabalhos em grupo
+E. Atividades no celular ou computador
+F. Passeios culturais
+G. Outro
+
+9. ${QUAL_OUTRO}
+
+10. De modo geral, você gosta das aulas?
+A. Gosto muito
+B. Gosto
+C. Gosto pouco
+D. Não gosto
+
+11. Que nota de 0 a 10 você dá para as aulas?
+${NOTA}
+
+12. O que poderia melhorar?
+`}
+];
+const BLOCOS = [
+ {nome:'Perfil do entrevistado', desc:'Sexo, idade, escolaridade, renda, religião e bairro', texto:PERFIL},
+ {nome:'Avaliação: ótimo a péssimo', desc:'Escala de 5 pontos com "Não opinou"', texto:`1. Como você avalia ___?\n${ESCALA}`},
+ {nome:'Sim / Não', desc:'Com "Não opinou"', texto:`1. ___?\nA. Sim\nB. Não\nC. Não opinou`},
+ {nome:'Concordância', desc:'Concordo totalmente a discordo totalmente', texto:`1. ___\nA. Concordo totalmente\nB. Concordo em parte\nC. Discordo em parte\nD. Discordo totalmente\nE. Não opinou`},
+ {nome:'Nota de 0 a 10', desc:'Onze alternativas e "Não opinou"', texto:`1. Que nota de 0 a 10 você dá para ___?\n${NOTA}\nL. Não opinou`},
+ {nome:'Voto: espontânea + estimulada', desc:'Aberta com "Não opinou", lista com "Outro" e "Qual outro?"', texto:`1. Se a eleição para ___ fosse hoje, em quem você votaria?\nA. Não opinou\n\n2. E se os candidatos fossem estes, em quem você votaria?\nA. Candidato A\nB. Candidato B\nC. Candidato C\nD. Outro\nE. Branco/Nulo\nF. Nenhum\nG. Não opinou\n\n3. ${QUAL_OUTRO}`},
+ {nome:'Múltipla escolha com "Outro"', desc:'"Marque até 3" seguida de "Qual outro?"', texto:`1. Quais ___? Marque até 3\nA. Opção 1\nB. Opção 2\nC. Opção 3\nD. Outro\nE. Não opinou\n\n2. ${QUAL_OUTRO}`},
+ {nome:'Pergunta aberta com "Não opinou"', desc:'O entrevistador digita ou toca em "Não opinou"', texto:`1. ___?\nA. Não opinou`}
+];
+
+/* ================= Importação ================= */
+const fileIn = h('input',{type:'file', accept:'.docx,.xlsx,.txt', style:'display:none', onchange:importFile});
+document.body.append(fileIn);
+function pickFile(){ fileIn.click(); }
+function importFile(ev){
+  const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
+  if (/\.(doc|xls)$/i.test(f.name)) { modal('Formato antigo', h('p',null,'Abra o arquivo no Word ou no Excel e salve como .docx ou .xlsx antes de importar.'), [{t:'Entendi'}]); return; }
+  const r = new FileReader();
+  r.onload = async () => {
+    try {
+      let parsed;
+      if (/\.docx$/i.test(f.name)) parsed = await parseDocx(r.result);
+      else if (/\.xlsx$/i.test(f.name)) parsed = await parseXlsx(r.result);
+      else parsed = parseText(new TextDecoder().decode(r.result));
+      if (!parsed.title) parsed.title = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+      previewParsed(parsed);
+    } catch (e) { modal('Não consegui ler o arquivo', h('p',null,String(e.message || e)), [{t:'Fechar'}]); }
+  };
+  r.readAsArrayBuffer(f);
+}
+function typeLabel(q){
+  if (q.type === 'multi') return 'múltipla · até ' + q.max + ' de ' + q.options.length;
+  if (q.type === 'open') return 'aberta' + (q.quick ? ' · botão ' + q.quick.join(' / ') : '');
+  return 'única · ' + q.options.length + ' alternativas';
+}
+function questionList(qs){ return h('ol',{class:'prev'}, qs.map(q => h('li',null, q.text, h('span',{class:'tag'}, typeLabel(q))))); }
+function summary(qs){
+  const c = {open:0, single:0, multi:0}; qs.forEach(q => c[q.type]++);
+  return qs.length + ' perguntas: ' + c.single + ' de escolha única, ' + c.multi + ' de múltipla escolha, ' + c.open + ' abertas.';
+}
+function previewParsed(f, label){
+  if (!f.questions.length) {
+    modal('Nenhuma pergunta encontrada', h('div',null, h('p',null,'Cada pergunta deve começar com número e ponto (ex.: "1. Sexo") e as alternativas vêm nas linhas abaixo (ex.: "A. Feminino").'),
+      h('p',{class:'muted'},'No Excel, use o modelo do Diz! (Assistente → Baixar modelo Excel).')), [{t:'Fechar'}]);
+    return;
+  }
+  const al = audit(f.questions);
+  const body = h('div',null, h('p',null, h('b',null, f.title || 'Sem título')),
+    f.layout === 'campo' ? h('p',{class:'muted'},'Lido como questionário de campo: "Outro" e "Não opinou" foram para o fim das listas, e cada "Outro" ganhou a pergunta "Qual outro?" logo depois.') : null,
+    h('p',{class:'muted'}, summary(f.questions) + ' Confira antes de salvar.'),
+    al.length ? h('div',{class:'warn'}, h('b',null,'Pontos para conferir'), al.map(x => h('div',{style:'margin-top:6px'},'• ' + x))) : null,
+    questionList(f.questions));
+  modal(label || 'Conferir questionário', body, [{t:'Cancelar'},
+    {t:'Editar', fn:()=>{ openEditor({id:null, title:f.title || '', questions:f.questions}); }},
+    {t:'Salvar', cls:'pri', fn:()=>{ saveNew(f); }}]);
+}
+function saveNew(f){
+  const sv = {id:uid(), title:(f.title || 'Questionário sem título').trim(), questions:clone(f.questions)};
+  saveSurvey(sv);
+  const ok = !draft && setActive(sv.id);
+  view = 'home'; render(); window.scrollTo(0,0);
+  toast(ok ? 'Questionário salvo no banco e pronto para usar.' : 'Questionário salvo no banco.');
+}
+function editText(){
+  const ta = h('textarea',{style:'min-height:45vh;font-size:15px', placeholder:'Cole aqui o questionário (por exemplo, o que a IA devolveu).'});
+  modal('Colar questionário', h('div',null, h('p',{class:'muted', style:'margin-top:0'},'Primeira linha: título. Perguntas com número e ponto; alternativas abaixo, uma por linha.'), ta),
+    [{t:'Cancelar'}, {t:'Conferir', cls:'pri', fn:()=>{ if (!ta.value.trim()) { toast('Cole o questionário antes de conferir.'); return false; } previewParsed(parseText(ta.value)); }}]);
+}
+async function copyPrompt(){
+  try { await navigator.clipboard.writeText(PROMPT_IA); toast('Texto copiado. Agora cole na IA de sua preferência.'); }
+  catch (e) {
+    const ta = h('textarea',{style:'min-height:45vh;font-size:14px'}); ta.value = PROMPT_IA;
+    modal('Copie o texto abaixo', h('div',null, h('p',{class:'muted', style:'margin-top:0'},'Toque e segure no texto, escolha "Selecionar tudo" e depois "Copiar".'), ta), [{t:'Fechar'}]);
+  }
+}
+async function shareSurvey(sv){
+  const name = 'Diz-questionario_' + (slug(sv.title).slice(0,40) || 'questionario') + '.txt';
+  const f = new File([formToText(sv)], name, {type:'text/plain'});
+  if (navigator.canShare && navigator.canShare({files:[f]})) {
+    try { await navigator.share({files:[f], title:sv.title}); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  download(f, name);
+  toast('Arquivo do questionário salvo em Downloads. Envie e importe no outro aparelho.');
+}
+
+/* ================= Editor ================= */
+const newQ = () => ({text:'', type:'single', options:[], max:2});
+function edSave(){ lsSet(K.edit, ed); }
+function openEditor(sv, asCopy){
+  ed = sv ? clone(sv) : {id:null, title:'', questions:[]};
+  if (asCopy) { ed.id = null; ed.title = (ed.title || '') + ' (cópia)'; }
+  ed.questions = (ed.questions || []).map(q => Object.assign({options:[], max:2}, q));
+  if (!ed.questions.length) ed.questions.push(newQ());
+  edSave(); go2('edit');
+}
+function cancelEdit(){
+  modal('Sair sem salvar?', h('p',null,'As alterações deste questionário serão descartadas.'),
+    [{t:'Continuar editando'}, {t:'Descartar', cls:'danger', fn:()=>{ localStorage.removeItem(K.edit); ed = null; go2(surveys().length ? 'lib' : 'home'); }}]);
+}
+function rerenderEdit(focusIdx){
+  const y = window.scrollY; app.textContent = ''; renderEdit(); window.scrollTo(0, y);
+  if (focusIdx != null) { const c = document.querySelectorAll('.qcard')[focusIdx]; if (c) { c.scrollIntoView({block:'center'}); const t = c.querySelector('textarea'); if (t) t.focus(); } }
+}
+function isTail(o){ return NA_RE.test(o) || TAIL_RE.test(o); }
+function qCard(q, i){
+  const n = ed.questions.length;
+  const mv = d => { const j = i + d; if (j < 0 || j >= n) return; const a = ed.questions; [a[i], a[j]] = [a[j], a[i]]; edSave(); rerenderEdit(); };
+  const head = h('div',{class:'qhead'}, h('b',null,'PERGUNTA ' + (i + 1)),
+    h('button',{class:'mini', disabled:i === 0, title:'Subir', 'aria-label':'Subir pergunta', onclick:()=>mv(-1)},'↑'),
+    h('button',{class:'mini', disabled:i === n - 1, title:'Descer', 'aria-label':'Descer pergunta', onclick:()=>mv(1)},'↓'),
+    h('button',{class:'mini', title:'Duplicar', 'aria-label':'Duplicar pergunta', onclick:()=>{ ed.questions.splice(i + 1, 0, clone(q)); edSave(); rerenderEdit(i + 1); }},'⧉'),
+    h('button',{class:'mini', title:'Excluir', 'aria-label':'Excluir pergunta', onclick:()=>{ ed.questions.splice(i, 1); if (!ed.questions.length) ed.questions.push(newQ()); edSave(); rerenderEdit(); }},'✕'));
+  const tx = h('textarea',{class:'qtext', rows:'2', placeholder:'Escreva a pergunta', oninput:()=>{ q.text = tx.value; edSave(); }}); tx.value = q.text || '';
+  const seg = h('div',{class:'seg'}, [['single','Escolha única'],['multi','Múltipla'],['open','Aberta']].map(([t, l]) =>
+    h('button',{class:q.type === t ? 'on' : '', onclick:()=>{
+      if (q.type === t) return; q.type = t;
+      if (t === 'open' && !q.quick) q.quick = [NR];
+      if (t === 'multi') q.max = Math.max(2, Math.min(q.max || 3, (q.options || []).length || 3));
+      edSave(); rerenderEdit();
+    }}, l)));
+  const card = h('div',{class:'qcard'}, head, tx, seg);
+  if (q.type === 'open') {
+    const qq = h('textarea',{rows:String(Math.max(1, (q.quick || [NR]).length)), oninput:()=>{ q.quick = lines(qq.value); edSave(); }}); qq.value = (q.quick || [NR]).join('\n');
+    card.append(h('label',null,'Botões rápidos (um por linha)'), qq, h('div',{class:'hint'},'Com um toque o entrevistador registra a resposta sem digitar. Ex.: Não respondeu, Não opinou.'));
+  } else {
+    const op = h('textarea',{rows:String(Math.max(4, (q.options || []).length + 1)), placeholder:'Uma alternativa por linha', oninput:()=>{ q.options = lines(op.value); edSave(); }});
+    op.value = (q.options || []).join('\n');
+    const addOpt = t => {
+      q.options = lines(op.value);
+      if (q.options.some(o => o.toLowerCase() === t.toLowerCase())) { toast('Essa alternativa já está na lista.'); return; }
+      let msg = '';
+      if (t === 'Outro') {
+        let k = q.options.length; while (k > 0 && isTail(q.options[k - 1])) k--;
+        q.options.splice(k, 0, 'Outro');
+        const nx = ed.questions[i + 1];
+        if (!(nx && /^qual outr/i.test(nx.text || ''))) { ed.questions.splice(i + 1, 0, {text:QUAL_OUTRO, type:'open', options:[], max:2, quick:[NR]}); msg = 'Incluí logo abaixo a pergunta "Qual outro?".'; }
+      } else q.options.push(t);
+      edSave(); rerenderEdit(); if (msg) toast(msg);
+    };
+    card.append(h('label',null,'Alternativas (uma por linha)'), op,
+      h('div',{class:'chips'}, ['Não opinou','Não sabe','Não respondeu','Outro'].map(c => h('button',{onclick:()=>addOpt(c)}, '+ ' + c))));
+    if (q.type === 'multi') {
+      const mx = h('input',{type:'number', min:'2', inputmode:'numeric', value:q.max || 2, oninput:()=>{ q.max = parseInt(mx.value, 10) || 2; edSave(); }});
+      card.append(h('label',null,'Máximo de respostas'), mx, h('div',{class:'hint'},'No Excel, cada resposta marcada ocupa uma coluna.'));
+    }
+  }
+  return card;
+}
+function cleanEdit(){
+  const errs = [];
+  const qs = ed.questions.filter(q => (q.text || '').trim() || (q.options || []).length);
+  if (!(ed.title || '').trim()) errs.push('Dê um título à pesquisa.');
+  if (!qs.length) errs.push('Inclua pelo menos uma pergunta.');
+  const out = qs.map((q, i) => {
+    const n = i + 1, o = {text:(q.text || '').trim(), type:q.type};
+    if (!o.text) errs.push('A pergunta ' + n + ' está sem texto.');
+    if (/___/.test(o.text)) errs.push('A pergunta ' + n + ' ainda tem "___" para completar.');
+    if (q.type === 'open') { const qk = (q.quick || []).map(s => s.trim()).filter(Boolean); if (qk.length && !(qk.length === 1 && qk[0] === NR)) o.quick = qk; }
+    else {
+      o.options = (q.options || []).map(s => s.trim()).filter(Boolean);
+      if (o.options.length < 2) errs.push('A pergunta ' + n + ' precisa de pelo menos 2 alternativas.');
+      const low = o.options.map(s => s.toLowerCase()); if (new Set(low).size !== low.length) errs.push('A pergunta ' + n + ' tem alternativas repetidas.');
+      if (q.type === 'multi') o.max = Math.max(2, Math.min(parseInt(q.max, 10) || 2, o.options.length));
+    }
+    return o;
+  });
+  return {errs, questions:out};
+}
+function previewEdit(){
+  const {errs, questions} = cleanEdit();
+  modal('Prévia', h('div',null, errs.length ? h('div',{class:'warn'}, errs.slice(0, 6).map(e => h('div',null,'• ' + e))) : null,
+    h('p',null, h('b',null, ed.title || 'Sem título')), h('p',{class:'muted'}, summary(questions)), questionList(questions)), [{t:'Fechar'}]);
+}
+function saveEdit(){
+  const {errs, questions} = cleanEdit();
+  if (errs.length) { modal('Falta ajustar', h('div',null, errs.slice(0, 8).map(e => h('p',{style:'margin:6px 0'},'• ' + e))), [{t:'Voltar ao editor', cls:'pri'}]); return; }
+  let sv = ed.id ? getSurvey(ed.id) : null;
+  if (sv && countInterviews(sv.id)) { sv = null; ed.title += ' (cópia)'; }
+  sv = sv || {id:uid()};
+  sv.title = ed.title.trim(); sv.questions = questions; saveSurvey(sv);
+  localStorage.removeItem(K.edit); ed = null;
+  const ok = !draft && setActive(sv.id);
+  go2('home'); toast(ok ? 'Questionário salvo e em uso.' : 'Questionário salvo no banco.');
+}
+function pickBlock(){
+  sheet('Inserir bloco pronto', 'O bloco entra no fim do questionário. Depois, complete os "___".',
+    BLOCOS.map(b => [b.nome + ' — ' + b.desc, 'sec left', () => {
+      const qs = parseText(b.texto).questions.map(q => Object.assign({options:[], max:2}, q));
+      const only = ed.questions.length === 1 && !(ed.questions[0].text || '').trim() && !(ed.questions[0].options || []).length;
+      if (only) ed.questions = [];
+      const at = ed.questions.length; ed.questions.push(...qs); edSave(); rerenderEdit(at);
+      toast('Bloco "' + b.nome + '" incluído (' + qs.length + (qs.length === 1 ? ' pergunta).' : ' perguntas).'));
+    }]));
+}
+function renderEdit(){
+  app.append(h('header',null, h('h1',null, ed.id ? 'Editar questionário' : 'Novo questionário'),
+    h('div',{class:'sub'}, h('button',{class:'link', onclick:cancelEdit},'Cancelar'), h('span',null, ed.questions.length + (ed.questions.length === 1 ? ' pergunta' : ' perguntas')))));
+  const m = h('main');
+  const ti = h('input',{type:'text', value:ed.title || '', placeholder:'Ex.: Pesquisa de opinião — Bairro Centro', oninput:()=>{ ed.title = ti.value; edSave(); }});
+  m.append(h('label',{style:'margin-top:0'},'Título da pesquisa'), ti, h('div',{style:'height:14px'}));
+  ed.questions.forEach((q, i) => m.append(qCard(q, i)));
+  m.append(h('button',{class:'sec block', onclick:()=>{ ed.questions.push(newQ()); edSave(); rerenderEdit(ed.questions.length - 1); }},'+ Nova pergunta'),
+    h('button',{class:'sec block', onclick:pickBlock},'+ Inserir bloco pronto'), h('div',{style:'height:10px'}));
+  app.append(m, h('footer',{class:'nav'}, h('button',{class:'sec', style:'flex:1', onclick:previewEdit},'Prévia'), h('button',{class:'pri', style:'flex:2', onclick:saveEdit},'Salvar')));
+}
+
+/* ================= Banco de questionários ================= */
+function confirmWipe(sv, all){
+  const n = countInterviews(sv.id), inp = h('input',{type:'text', placeholder:'Digite APAGAR'});
+  const msg = all ? 'Isto exclui o questionário "' + sv.title + '"' + (n ? ' e as ' + n + ' entrevistas dele. Um Excel final será gerado antes.' : '.')
+                  : 'Isto apaga as ' + n + ' entrevistas de "' + sv.title + '". Um Excel final será gerado antes.';
+  modal(all ? 'Excluir questionário' : 'Apagar entrevistas', h('div',null, h('p',null,msg), n ? h('p',null, h('b',null,'Confira se o arquivo foi salvo antes de continuar.')) : null, n ? inp : null),
+    [{t:'Cancelar'}, {t: all ? 'Excluir' : 'Exportar e apagar', cls:'danger', fn:()=>{
+      if (n && inp.value.trim().toUpperCase() !== 'APAGAR') { toast('Digite APAGAR para confirmar.'); return false; }
+      if (n) exportXlsx(sv, true);
+      if (draft && draft.sid === sv.id) { localStorage.removeItem(K.draft); draft = null; gpsStop(); }
+      if (all) deleteSurvey(sv.id); else clearInterviews(sv.id);
+      render(); toast(all ? 'Questionário excluído.' : 'Entrevistas apagadas.');
+    }}]);
+}
+function surveyActions(id){
+  const sv = getSurvey(id); if (!sv) return;
+  const n = countInterviews(id), act = activeId() === id, busy = draft && draft.sid === id, acts = [];
+  if (!act) acts.push(['Usar este questionário', 'pri', () => { if (setActive(id)) { go2('home'); toast('Questionário em uso.'); } }]);
+  if (n) acts.push(['Editar uma cópia', 'sec', () => openEditor(sv, true)]);
+  else acts.push(['Editar', 'sec', () => { if (busy) { toast('Há uma entrevista em andamento neste questionário.'); return; } openEditor(sv); }]);
+  acts.push(['Duplicar', 'sec', () => { const c = clone(sv); c.id = uid(); c.title += ' (cópia)'; saveSurvey(c); render(); toast('Cópia criada.'); }]);
+  acts.push(['Enviar para outro aparelho', 'sec', () => shareSurvey(sv)]);
+  if (n) acts.push(['Exportar Excel (' + n + (n === 1 ? ' entrevista)' : ' entrevistas)'), 'sec', () => exportXlsx(sv, false)]);
+  if (n) acts.push(['Apagar entrevistas', 'sec', () => confirmWipe(sv, false)]);
+  acts.push(['Excluir questionário', 'danger', () => confirmWipe(sv, true)]);
+  sheet(sv.title, sv.questions.length + ' perguntas · ' + n + (n === 1 ? ' entrevista' : ' entrevistas') + (n ? '. Com entrevistas gravadas, a edição é feita numa cópia, para não misturar colunas no Excel.' : ''), acts);
+}
+function subHeader(title, right){
+  return h('header',null, h('h1',null,title), h('div',{class:'sub'}, h('button',{class:'link', onclick:()=>go2('home')},'‹ Início'), h('span',null, right || '')));
+}
+function renderLib(){
+  const L = surveys(), act = activeId();
+  app.append(subHeader('Banco de questionários', L.length + (L.length === 1 ? ' salvo' : ' salvos')));
+  const m = h('main');
+  m.append(h('button',{class:'pri big', onclick:()=>openEditor(null)},'+ Criar questionário'),
+    h('div',{class:'grid2'}, h('button',{class:'sec', onclick:()=>go2('models')},'Modelos prontos'), h('button',{class:'sec', onclick:pickFile},'Importar arquivo')),
+    h('button',{class:'sec block', onclick:()=>go2('assist')},'Assistente (IA, Excel, Word)'),
+    h('div',{class:'sec-title'},'Meus questionários'));
+  if (!L.length) m.append(h('p',{class:'muted'},'Nenhum questionário salvo ainda.'));
+  L.forEach(x => {
+    const sv = getSurvey(x.id); if (!sv) return; const n = countInterviews(x.id);
+    m.append(h('button',{class:'item', onclick:()=>surveyActions(x.id)},
+      h('b',null, sv.title, x.id === act ? h('span',{class:'badge'},'EM USO') : null),
+      h('span',{class:'muted'}, sv.questions.length + ' perguntas · ' + n + (n === 1 ? ' entrevista' : ' entrevistas'))));
+  });
+  app.append(m);
+}
+function renderModels(){
+  app.append(subHeader('Modelos prontos', MODELOS.length + ' modelos'));
+  const m = h('main');
+  m.append(h('p',{class:'muted', style:'margin-top:0'},'Escolha um modelo, ajuste no editor e salve no seu banco. Os "___" indicam o que você precisa completar.'));
+  MODELOS.forEach(md => {
+    const p = parseText(md.texto);
+    m.append(h('button',{class:'item', onclick:()=>{
+      modal(md.nome, h('div',null, h('p',{class:'muted', style:'margin-top:0'}, md.desc), h('p',{class:'muted'}, summary(p.questions)), questionList(p.questions)),
+        [{t:'Fechar'}, {t:'Usar e editar', cls:'pri', fn:()=>openEditor({id:null, title:p.title, questions:p.questions})}]);
+    }}, h('b',null, md.nome), h('span',{class:'muted'}, md.desc), h('span',{class:'muted small'}, p.questions.length + ' perguntas')));
+  });
+  m.append(h('div',{class:'sec-title'},'Blocos para usar no editor'),
+    h('p',{class:'muted', style:'margin-top:0'}, BLOCOS.map(b => b.nome).join(' · ') + '. No editor, toque em "+ Inserir bloco pronto".'));
+  app.append(m);
+}
+function renderAssist(){
+  app.append(subHeader('Assistente de questionário', ''));
+  const step = (n, t) => h('div',{class:'step'}, h('i',null,String(n)), h('span',null,t));
+  const dl = (path, name) => { const a = h('a',{href:path, download:name}); document.body.append(a); a.click(); a.remove(); };
+  const m = h('main');
+  m.append(h('p',{class:'muted', style:'margin-top:0'},'Quatro jeitos de montar o questionário. Todos terminam no seu banco de questionários.'),
+    h('div',{class:'card'}, h('div',{class:'kicker'},'COM UMA IA (ChatGPT, Gemini, Claude…)'),
+      step(1,'Copie o texto de instruções e cole na IA.'), step(2,'Responda às perguntas que ela fizer sobre a sua pesquisa.'), step(3,'Copie o questionário que a IA devolver e cole aqui.'),
+      h('button',{class:'pri block', onclick:copyPrompt},'Copiar texto para a IA'), h('button',{class:'sec block', onclick:editText},'Colar questionário pronto'),
+      h('div',{class:'hint'},'A IA precisa de internet; o Diz! não.')),
+    h('div',{class:'card'}, h('div',{class:'kicker'},'COM EXCEL'),
+      step(1,'Baixe o modelo e preencha uma pergunta por linha, com as alternativas nas colunas ao lado.'), step(2,'Salve como .xlsx e importe.'),
+      h('div',{class:'hint'},'O Diz! também lê o questionário impresso feito no Excel: número da pergunta na coluna A, enunciado na B e alternativas ao lado ou nas linhas de baixo. É só importar o arquivo como está.'),
+      h('button',{class:'sec block', onclick:()=>dl('modelos/Diz-modelo-questionario.xlsx','Diz-modelo-questionario.xlsx')},'Baixar modelo Excel'),
+      h('button',{class:'sec block', onclick:pickFile},'Importar arquivo')),
+    h('div',{class:'card'}, h('div',{class:'kicker'},'COM WORD'),
+      step(1,'Baixe o modelo, leia a caixa de instruções e escreva o questionário abaixo dela.'), step(2,'Salve como .docx e importe.'),
+      h('button',{class:'sec block', onclick:()=>dl('modelos/Diz-modelo-questionario.docx','Diz-modelo-questionario.docx')},'Baixar modelo Word'),
+      h('button',{class:'sec block', onclick:pickFile},'Importar arquivo')),
+    h('div',{class:'card'}, h('div',{class:'kicker'},'DIRETO NO APP'),
+      step(1,'Monte pergunta por pergunta no editor, com blocos prontos para agilizar.'),
+      h('button',{class:'sec block', onclick:()=>openEditor(null)},'Abrir o editor'),
+      h('button',{class:'sec block', onclick:()=>go2('models')},'Partir de um modelo pronto')));
+  app.append(m);
+}
+
+/* ================= GPS ================= */
+function gpsStart(){
+  gpsStop();
+  if (!navigator.geolocation) return;
+  try {
+    gpsWatch = navigator.geolocation.watchPosition(p => {
+      if (!draft) return;
+      const c = p.coords;
+      if (!draft.gps || c.accuracy <= draft.gps.acc) { draft.gps = {lat:c.latitude, lon:c.longitude, acc:Math.round(c.accuracy), t:p.timestamp || Date.now()}; lsSet(K.draft, draft); gpsBadge(); }
+    }, () => {}, {enableHighAccuracy:true, maximumAge:0, timeout:600000});
+  } catch (e) {}
+}
+function gpsStop(){ if (gpsWatch != null && navigator.geolocation) navigator.geolocation.clearWatch(gpsWatch); gpsWatch = null; }
+function gpsBadge(){ const b = document.getElementById('gps'); if (!b || !draft) return; if (draft.gps) { b.textContent = 'GPS ±' + draft.gps.acc + ' m'; b.className = 'gps ok'; } else { b.textContent = 'GPS buscando…'; b.className = 'gps'; } }
+
+/* ================= Entrevista ================= */
+function startInterview(){
+  const sv = activeSurvey(); if (!sv) { go2('lib'); return; }
+  if (!cfg.entrevistador.trim()) { settings(true); return; }
+  form = sv;
+  draft = {sid:sv.id, ini:Date.now(), r:sv.questions.map(() => null), pos:0, gps:null};
+  lsSet(K.draft, draft); pos = 0; view = 'q'; gpsStart(); render();
+}
+function answered(q, v){ return q.type === 'multi' ? Array.isArray(v) && v.length > 0 : typeof v === 'string' && v.trim() !== ''; }
+function go(d){
+  const np = pos + d;
+  if (np < 0) return;
+  if (d > 0 && !answered(form.questions[pos], draft.r[pos])) return;
+  if (np >= form.questions.length) view = 'end'; else { pos = np; view = 'q'; }
+  draft.pos = pos; lsSet(K.draft, draft); render(); window.scrollTo(0,0);
+}
+function finish(){
+  const sid = draft.sid, seq = (lsGet(K.seq(sid), 0) || 0) + 1;
+  const it = {id:seq, uid: cfg.deviceId + '-' + draft.ini.toString(36).toUpperCase() + '-' + seq, ini:draft.ini, fim:Date.now(), gps:draft.gps,
+              ent:cfg.entrevistador.trim(), apa:cfg.aparelho.trim(), r:draft.r};
+  lsSet(K.i(sid) + seq, it); lsSet(K.seq(sid), seq);
+  localStorage.removeItem(K.draft); draft = null; gpsStop();
+  const total = countInterviews(sid), n = parseInt(cfg.backupN, 10) || 0;
+  view = 'saved'; render();
+  if (n > 0 && total % n === 0) { exportXlsx(getSurvey(sid), true); toast('Cópia de segurança gerada (' + total + ' entrevistas).'); }
+}
+function cancelInterview(){
+  modal('Cancelar esta entrevista?', h('p',null,'As respostas desta entrevista serão descartadas. As entrevistas já salvas não são afetadas.'),
+    [{t:'Continuar entrevista'}, {t:'Descartar', cls:'danger', fn:()=>{ localStorage.removeItem(K.draft); draft = null; gpsStop(); go2('home'); }}]);
+}
+
+/* ================= Excel (.xlsx gerado no próprio aparelho) ================= */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u){ let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files){
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), data = enc.encode(f.data), crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(8,0,true); lh.setUint16(10,0,true); lh.setUint16(12,0x21,true);
+    lh.setUint32(14,crc,true); lh.setUint32(18,data.length,true); lh.setUint32(22,data.length,true); lh.setUint16(26,name.length,true); lh.setUint16(28,0,true);
+    parts.push(lh.buffer, name, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(10,0,true); ch.setUint16(12,0,true); ch.setUint16(14,0x21,true);
+    ch.setUint32(16,crc,true); ch.setUint32(20,data.length,true); ch.setUint32(24,data.length,true); ch.setUint16(28,name.length,true); ch.setUint32(42,off,true);
+    cen.push(ch.buffer, name); off += 30 + name.length + data.length;
+  }
+  let csize = 0; cen.forEach(c => csize += c.byteLength);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,csize,true); e.setUint32(16,off,true);
+  return new Blob([...parts, ...cen, e.buffer], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const xesc = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function colName(n){ let s = ''; n++; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = (n - m - 1) / 26; } return s; }
+const serial = ts => (ts - new Date(ts).getTimezoneOffset() * 60000) / 86400000 + 25569;
+function buildRows(sv){
+  const head = ['ID','Código da entrevista','Entrevistador','Aparelho','Início','Conclusão','Duração (min)','Latitude','Longitude','Precisão GPS (m)','Mapa'];
+  sv.questions.forEach((q, i) => {
+    if (q.type === 'multi') for (let k = 1; k <= q.max; k++) head.push((i + 1) + '. ' + q.text + ' [resposta ' + k + ']');
+    else head.push((i + 1) + '. ' + q.text);
+  });
+  const rows = interviews(sv.id).map(it => {
+    const g = it.gps;
+    const r = [{n:it.id}, it.uid, it.ent, it.apa, {d:serial(it.ini)}, {d:serial(it.fim)}, {n:Math.round((it.fim - it.ini) / 6000) / 10},
+      g ? {n:g.lat} : 'sem posição', g ? {n:g.lon} : 'sem posição', g ? {n:g.acc} : '', g ? {link:'https://www.google.com/maps?q=' + g.lat + ',' + g.lon} : ''];
+    sv.questions.forEach((q, i) => {
+      const v = it.r[i];
+      if (q.type === 'multi') for (let k = 0; k < q.max; k++) r.push((v && v[k]) || '');
+      else r.push(v == null ? '' : v);
+    });
+    return r;
+  });
+  return {head, rows};
+}
+function sheetXml(head, rows){
+  const cell = (v, c, r) => {
+    const ref = colName(c) + r;
+    if (v === '' || v == null) return '';
+    if (typeof v === 'object') {
+      if ('n' in v) return '<c r="' + ref + '"><v>' + v.n + '</v></c>';
+      if ('d' in v) return '<c r="' + ref + '" s="2"><v>' + v.d + '</v></c>';
+      if ('link' in v) return '<c r="' + ref + '" t="str"><f>HYPERLINK("' + xesc(v.link) + '","abrir mapa")</f><v>abrir mapa</v></c>';
+    }
+    return '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + xesc(v) + '</t></is></c>';
+  };
+  let x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>';
+  head.forEach((t, i) => { const w = i < 11 ? [6,22,20,14,19,19,12,12,12,12,13][i] : 24; x += '<col min="' + (i+1) + '" max="' + (i+1) + '" width="' + w + '" customWidth="1"/>'; });
+  x += '</cols><sheetData><row r="1">' + head.map((t, i) => '<c r="' + colName(i) + '1" t="inlineStr" s="1"><is><t xml:space="preserve">' + xesc(t) + '</t></is></c>').join('') + '</row>';
+  rows.forEach((r, ri) => { x += '<row r="' + (ri + 2) + '">' + r.map((v, ci) => cell(v, ci, ri + 2)).join('') + '</row>'; });
+  return x + '</sheetData></worksheet>';
+}
+function makeXlsx(sv){
+  const {head, rows} = buildRows(sv), X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return zipStore([
+    {name:'[Content_Types].xml', data:X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {name:'_rels/.rels', data:X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:'xl/workbook.xml', data:X + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Entrevistas" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+    {name:'xl/_rels/workbook.xml.rels', data:X + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:'xl/styles.xml', data:X + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy\\ hh:mm:ss"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>'},
+    {name:'xl/worksheets/sheet1.xml', data:sheetXml(head, rows)}
+  ]);
+}
+function fileName(sv){
+  const d = new Date();
+  return 'diz_' + (slug(sv.title).slice(0, 30) || 'pesquisa') + '_' + (slug(cfg.entrevistador) || 'aparelho') + '_' + countInterviews(sv.id) + '-entrevistas_' +
+    d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '.xlsx';
+}
+function exportXlsx(sv, auto){
+  if (!sv || !countInterviews(sv.id)) { if (!auto) toast('Ainda não há entrevistas para exportar.'); return; }
+  download(makeXlsx(sv), fileName(sv));
+  if (!auto) toast('Arquivo Excel salvo na pasta Downloads. Para enviar, abra o app Arquivos e compartilhe por lá.');
+}
+
+/* ================= Configurações ================= */
+function settings(needName){
+  const iE = h('input',{type:'text', value:cfg.entrevistador, placeholder:'Nome do entrevistador'}),
+        iA = h('input',{type:'text', value:cfg.aparelho, placeholder:'Ex.: Aparelho 03'}),
+        iN = h('input',{type:'number', min:'0', value:cfg.backupN, inputmode:'numeric'});
+  const body = h('div',null,
+    needName ? h('div',{class:'warn'},'Informe o nome do entrevistador antes de começar.') : null,
+    h('label',null,'Entrevistador'), iE, h('label',null,'Identificação do aparelho'), iA,
+    h('label',null,'Gerar cópia de segurança (Excel) a cada quantas entrevistas?'), iN,
+    h('div',{class:'muted'},'Use 0 para desligar. O arquivo vai para a pasta de downloads e sempre contém todas as entrevistas do questionário em uso.'));
+  modal('Configurações', body, [{t:'Fechar'}, {t:'Salvar', cls:'pri', fn:()=>{
+    if (!iE.value.trim()) { toast('Informe o nome do entrevistador.'); return false; }
+    cfg.entrevistador = iE.value.trim(); cfg.aparelho = iA.value.trim(); cfg.backupN = Math.max(0, parseInt(iN.value, 10) || 0); saveCfg(); render();
+  }}]);
+}
+
+/* ================= Telas ================= */
+function render(){
+  app.textContent = '';
+  if (view === 'edit' && ed) return renderEdit();
+  if ((view === 'q' || view === 'end') && draft) { form = getSurvey(draft.sid); if (form) return view === 'q' ? renderQ() : renderEnd(); }
+  if (view === 'saved') return renderSaved();
+  if (view === 'lib') return renderLib();
+  if (view === 'models') return renderModels();
+  if (view === 'assist') return renderAssist();
+  view = 'home'; renderHome();
+}
+function renderHome(){
+  const sv = activeSurvey(), L = surveys();
+  app.append(h('header',null, h('div',{class:'brand'}, brandLogo()),
+    h('div',{class:'sub'}, h('span',null, cfg.entrevistador ? 'Entrevistador: ' + cfg.entrevistador + (cfg.aparelho ? ' · ' + cfg.aparelho : '') : 'Entrevistador não informado'))));
+  const m = h('main');
+  if (!L.length) {
+    m.append(h('div',{class:'hero'}, brandLogo(), h('p',null, h('b',null,'Pesquisa de campo, mesmo sem sinal.'), ' Cada entrevista vira uma linha no Excel.')),
+      h('button',{class:'pri big', onclick:()=>openEditor(null)},'Criar questionário'),
+      h('button',{class:'sec block', onclick:()=>go2('models')},'Usar um modelo pronto'),
+      h('button',{class:'sec block', onclick:pickFile},'Importar arquivo (Word, Excel ou texto)'),
+      h('button',{class:'sec block', onclick:()=>go2('assist')},'Assistente de questionário'));
+  } else if (!sv) {
+    m.append(h('div',{class:'card'}, h('p',{style:'margin:0'},'Escolha no banco qual questionário aplicar neste aparelho.')),
+      h('button',{class:'pri big', onclick:()=>go2('lib')},'Banco de questionários'));
+  } else {
+    const n = countInterviews(sv.id);
+    m.append(h('div',{class:'card'}, h('div',{class:'kicker'},'EM USO'), h('div',{class:'stitle'}, sv.title), h('div',{class:'count'}, n),
+        h('div',{class:'muted'}, (n === 1 ? 'entrevista salva' : 'entrevistas salvas') + ' neste aparelho · ' + sv.questions.length + ' perguntas')),
+      h('button',{class:'pri big', onclick:startInterview},'Nova entrevista'),
+      h('button',{class:'sec block', onclick:()=>exportXlsx(sv, false)},'Exportar Excel'),
+      h('button',{class:'dark block', onclick:()=>go2('lib')},'Banco de questionários (' + L.length + ')'));
+  }
+  m.append(h('button',{class:'sec block', onclick:()=>settings(false)},'Configurações'), h('div',{class:'foot'},'Diz! · funciona sem internet'));
+  app.append(m);
+}
+function qHeader(label, pct){
+  return h('header',null, h('h1',null,label),
+    h('div',{class:'sub'}, h('button',{class:'link', onclick:cancelInterview},'Cancelar entrevista'), h('span',{id:'gps', class:'gps'},'')),
+    h('div',{class:'bar'}, h('i',{style:'width:' + pct + '%'})));
+}
+function renderQ(){
+  const q = form.questions[pos], total = form.questions.length, m = h('main');
+  app.append(qHeader('Pergunta ' + (pos + 1) + ' de ' + total, Math.round(pos / total * 100)));
+  m.append(h('div',{class:'q'}, q.text));
+  const next = h('button',{class:'pri', style:'flex:2', onclick:()=>go(1)}, pos === total - 1 ? 'Concluir' : 'Avançar');
+  const upd = () => { next.disabled = !answered(q, draft.r[pos]); };
+  const save = () => { lsSet(K.draft, draft); upd(); };
+  if (q.type === 'single') {
+    q.options.forEach(o => { const b = h('button',{class:'opt' + (draft.r[pos] === o ? ' on' : ''), onclick:()=>{ draft.r[pos] = o; save(); m.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === b)); setTimeout(()=>go(1), 180); }}, h('span',{class:'mk'},'✓'), h('span',null,o)); m.append(b); });
+  } else if (q.type === 'multi') {
+    const info = h('div',{class:'muted', style:'margin-bottom:10px'});
+    const cur = () => (Array.isArray(draft.r[pos]) ? draft.r[pos] : []);
+    const setInfo = () => { info.textContent = 'Marque até ' + q.max + ' · ' + cur().length + ' marcada(s)'; };
+    m.append(info);
+    q.options.forEach(o => { const b = h('button',{class:'opt multi' + (cur().indexOf(o) >= 0 ? ' on' : ''), onclick:()=>{
+        let v = cur().slice(); const i = v.indexOf(o);
+        if (i >= 0) v.splice(i, 1); else { if (v.length >= q.max) { toast('Limite de ' + q.max + ' respostas. Desmarque uma para trocar.'); return; } v.push(o); }
+        draft.r[pos] = v; b.classList.toggle('on', i < 0); save(); setInfo();
+      }}, h('span',{class:'mk'},'✓'), h('span',null,o)); m.append(b); });
+    setInfo();
+  } else {
+    const ta = h('textarea',{placeholder:'Digite a resposta', oninput:()=>{ draft.r[pos] = ta.value; save(); }});
+    ta.value = draft.r[pos] || '';
+    m.append(ta, ...(q.quick || [NR]).map(lb => h('button',{class:'sec block', onclick:()=>{ draft.r[pos] = lb; save(); go(1); }}, lb)));
+  }
+  app.append(m, h('footer',{class:'nav'}, h('button',{class:'sec', style:'flex:1', disabled:pos === 0, onclick:()=>go(-1)},'Voltar'), next));
+  upd(); gpsBadge();
+}
+function renderEnd(){
+  app.append(qHeader('Fim do questionário', 100));
+  const g = draft.gps;
+  app.append(h('main',null,
+    h('div',{class:'card'}, h('p',{style:'margin-top:0'}, h('b',null,'Todas as ' + form.questions.length + ' perguntas foram respondidas.')),
+      h('p',{class:'muted', style:'margin-bottom:0'}, g ? 'Localização registrada (precisão de ' + g.acc + ' m).' : 'Localização ainda não obtida. Se puder, aguarde alguns segundos em local aberto antes de salvar.')),
+    h('button',{class:'pri big', onclick:finish},'Salvar entrevista'),
+    h('button',{class:'sec block', onclick:()=>{ view = 'q'; render(); }},'Voltar e revisar respostas')));
+  gpsBadge();
+}
+function renderSaved(){
+  const sv = activeSurvey(); if (!sv) { view = 'home'; return renderHome(); }
+  const n = countInterviews(sv.id);
+  app.append(h('header',null, h('div',{class:'brand'}, brandLogo()), h('h1',null, sv.title)), h('main',null,
+    h('div',{class:'card'}, h('div',{class:'count'}, '✓ ' + n), h('div',{class:'muted'}, 'Entrevista salva. Total neste aparelho: ' + n + '.')),
+    h('button',{class:'pri big', onclick:startInterview},'Nova entrevista'),
+    h('button',{class:'sec block', onclick:()=>go2('home')},'Tela inicial')));
+}
+
+/* ================= Início ================= */
+(function boot(){
+  if (ed && Array.isArray(ed.questions)) { view = 'edit'; }
+  else {
+    ed = null; localStorage.removeItem(K.edit);
+    const sv = draft ? getSurvey(draft.sid) : null;
+    if (sv && Array.isArray(draft.r) && draft.r.length === sv.questions.length) { form = sv; lsSet(K.act, sv.id); pos = Math.min(draft.pos || 0, sv.questions.length - 1); view = 'q'; gpsStart(); }
+    else { draft = null; localStorage.removeItem(K.draft); }
+  }
+  render();
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+})();
+
+</script>
+</body>
+</html>
