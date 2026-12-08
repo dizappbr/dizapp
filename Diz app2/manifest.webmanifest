@@ -1,2 +1,0 @@
-{"name":"Diz! · Pesquisa de campo","short_name":"Diz!","description":"Pesquisa de campo offline: cada entrevista vira uma linha no Excel.","start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#111111","theme_color":"#111111","lang":"pt-BR",
-"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
